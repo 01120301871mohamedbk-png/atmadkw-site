@@ -14,12 +14,17 @@ const lbl={sell:{purpose:'الغرض',price:'السعر المطلوب (د.ك)',
 document.querySelectorAll('.ftabs .tab').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.ftabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.f;
   document.getElementById('purpose').innerHTML=mode==='sell'?'<option>للبيع</option><option>للإيجار</option>':'<option>شراء</option><option>إيجار</option>';
-  document.getElementById('purposeLbl').textContent=lbl[mode].purpose;document.getElementById('priceLbl').textContent=lbl[mode].price;document.getElementById('notesLbl').textContent=lbl[mode].notes;
+  document.getElementById('purposeLbl').textContent=lbl[mode].purpose;document.getElementById('priceLbl').textContent=lbl[mode].price;document.getElementById('notesLbl').textContent=lbl[mode].notes;document.getElementById('priceReq').style.display=mode==='buy'?'inline':'none';
   document.getElementById('fdone').style.display='none';
 }));
 document.getElementById('leadForm').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;const v=n=>(f.elements[n].value||'').trim();
-  if(!v('name')||!v('phone')||!v('area')){['name','phone','area'].forEach(n=>{if(!v(n))f.elements[n].style.borderColor='#e5484d'});return}
+  const need=mode==='buy'?['name','phone','area','price']:['name','phone','area'];
+  need.forEach(n=>f.elements[n].style.borderColor='');
+  const miss=need.filter(n=>!v(n));
+  if(miss.length){miss.forEach(n=>f.elements[n].style.borderColor='#e5484d');document.getElementById('fmsg').style.display='block';f.elements[miss[0]].focus();return}
+  document.getElementById('fmsg').style.display='none';
+  if(window.gtag)gtag('event','generate_lead',{form_type:mode==='buy'?'request':'listing',area:v('area')});
   const head=mode==='sell'?'📌 عرض عقار جديد من الموقع':'🔎 طلب عقار جديد من الموقع';
   const lines=[head,'الاسم: '+v('name'),'الرقم: '+v('phone'),'النوع: '+v('type'),(mode==='sell'?'الغرض: ':'يبي: ')+v('purpose'),'المنطقة: '+v('area')];
   if(v('block'))lines.push('القطعة: '+v('block'));if(v('size'))lines.push('المساحة: '+v('size')+' م²');
@@ -64,3 +69,12 @@ document.getElementById('leadForm').addEventListener('submit',e=>{
   var m={'#listings':'for-sale.html','#sold':'sold.html','#request':'request.html','#areas':'areas.html','#faq':'faq.html','#about':'about.html','#reviews':'reviews.html','#services':'about.html#services','#contact':'contact.html'};
   if(m[location.hash])location.replace(m[location.hash]);
 })();
+
+/* tracking: WhatsApp and phone clicks -> GA4 */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;
+  var h=a.getAttribute('href')||'',where=a.closest('.mbar')?'bottom_bar':a.classList.contains('wa-float')?'float_button':a.closest('footer')?'footer':a.closest('.card,.sold')?'listing_card':a.id==='waLink'?'form':'page';
+  var page=location.pathname.split('/').pop()||'index.html';
+  if(/wa\.me\/96598926543|api\.whatsapp\.com/.test(h))gtag('event','whatsapp_click',{link_location:where,page_name:page});
+  else if(h.indexOf('tel:')===0)gtag('event','phone_click',{link_location:where,page_name:page});
+},true);

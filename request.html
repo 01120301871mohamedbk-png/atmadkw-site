@@ -58,18 +58,19 @@
     </div>
     <form class="fbox reveal" id="leadForm" novalidate>
       <div class="fgrid">
-        <div class="field"><label>الاسم</label><input name="name" required placeholder="اسمك الكريم"></div>
-        <div class="field"><label>رقم التواصل</label><input name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="مثال: 99XXXXXX"></div>
+        <div class="field"><label>الاسم <b class="req">*</b></label><input name="name" required placeholder="اسمك الكريم"></div>
+        <div class="field"><label>رقم التواصل <b class="req">*</b></label><input name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="مثال: 99XXXXXX"></div>
         <div class="field"><label>نوع العقار</label><select name="type"><option>بيت</option><option>قسيمة / أرض</option><option>دور</option><option>شقة</option></select></div>
         <div class="field"><label id="purposeLbl">الغرض</label><select name="purpose" id="purpose"><option>للبيع</option><option>للإيجار</option></select></div>
-        <div class="field"><label>المنطقة</label><input name="area" required placeholder="مثال: المطلاع"></div>
+        <div class="field"><label>المنطقة <b class="req">*</b></label><input name="area" required placeholder="مثال: المطلاع"></div>
         <div class="field"><label>القطعة</label><input name="block" placeholder="مثال: ق 6"></div>
         <div class="field"><label>المساحة (م²)</label><input name="size" inputmode="numeric" placeholder="مثال: 400"></div>
-        <div class="field"><label id="priceLbl">السعر المطلوب (د.ك)</label><input name="price" placeholder="مثال: 320 ألف"></div>
+        <div class="field"><label><span id="priceLbl">السعر المطلوب (د.ك)</span> <b class="req" id="priceReq" style="display:none">*</b></label><input name="price" placeholder="مثال: 320 ألف"></div>
         <div class="field full"><label id="notesLbl">تفاصيل إضافية</label><textarea name="notes" placeholder="عدد الأدوار، الموقع (شارع واحد / زاوية)، الحالة..."></textarea></div>
       </div>
       <button class="btn btn-gold fsubmit" type="submit">إرسال الطلب على واتساب</button>
       <div class="fdone" id="fdone"><p>طلبك جاهز ✔ اضغط الزر لإرساله على واتساب</p><a id="waLink" href="#" target="_blank" rel="noopener">فتح واتساب وإرسال</a></div>
+      <p class="fmsg" id="fmsg" style="display:none;color:#e5484d;font-weight:700;margin:10px 0 0">عبّي الخانات اللي عليها *</p>
       <p class="fnote">بياناتك تروح لمكتبنا فقط عن طريق واتساب.</p>
     </form>
   </div>
