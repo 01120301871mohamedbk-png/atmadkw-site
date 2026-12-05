@@ -1,7 +1,7 @@
 (function(){
 const D=window.VAL_DATA; if(!D) return;
 const $=id=>document.getElementById(id);
-const st={type:'house',pos:'inner',plot:'plot',floor:'f2',bs:false,desc:''};
+const st={type:'house',pos:null,plot:'plot',floor:null,bs:false,desc:''};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const norm=s=>(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 const toLatin=s=>(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
@@ -116,6 +116,9 @@ $('calcBtn').addEventListener('click',()=>{
   const size=+toLatin($('sizeIn').value);
   if(!area){err('اختر المنطقة من القائمة');$('areaIn').focus();return}
   if(!size||size<100||size>5000){err('اكتب المساحة بالمتر (مثلاً 400)');$('sizeIn').focus();return}
+  const needFl=st.type==='house'||st.type==='villa';
+  if(needFl&&!st.floor){err('اختر عدد الأدوار');$('floorFld').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!st.pos){err('اختر موقع العقار (شارع واحد، زاوية، بطن وظهر، رئيسي)');$('posFld').scrollIntoView({behavior:'smooth',block:'center'});return}
   err('');$('areaIn').value=area.n;
   const rent=+toLatin($('rentIn').value);
   let mid,basis;
