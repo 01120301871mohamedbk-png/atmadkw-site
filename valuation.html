@@ -78,6 +78,7 @@
         <div class="fld"><label for="areaIn">المنطقة</label><input id="areaIn" list="areaList" placeholder="اكتب أو اختر المنطقة" autocomplete="off"><datalist id="areaList"></datalist></div>
         <div class="fld full" id="plotFld" hidden><label>نوع القطعة <em>المنطقة فيها حكومي وقسائم</em></label>
           <div class="chipsel" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div></div>
+        <div class="fld"><label for="blockIn">القطعة <em>أساسي</em></label><input id="blockIn" type="number" inputmode="numeric" min="1" max="20" placeholder="مثلاً 8"></div>
         <div class="fld"><label for="sizeIn">المساحة (متر مربع)</label><input id="sizeIn" type="number" inputmode="numeric" min="100" max="5000" placeholder="مثلاً 400"></div>
         <div class="fld full" id="floorFld"><label>عدد الأدوار <em>أساسي</em></label>
           <div class="chipsel" id="floorSel"><button type="button" data-v="f1">دور واحد</button><button type="button" data-v="f2">دورين</button><button type="button" data-v="f25">دورين ونص</button><button type="button" data-v="f3">3 أدوار</button><button type="button" data-v="f35">3 أدوار ونص</button><button type="button" data-v="bs" class="tog">+ سرداب</button></div></div>
@@ -145,7 +146,7 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=6"></script>
-<script src="js/valuation.js?v=7"></script>
+<script src="js/valuation-data.js?v=7"></script>
+<script src="js/valuation.js?v=8"></script>
 </body>
 </html>
