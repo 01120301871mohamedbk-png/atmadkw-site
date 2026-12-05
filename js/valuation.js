@@ -124,13 +124,15 @@ $('calcBtn').addEventListener('click',()=>{
   const land=ppm*D.sizeF(size)*D.pos[st.pos].f*size;
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
   else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
-  else if(st.type==='house'||st.type==='villa'){mid=land*(D.floors[st.floor].f+(st.bs?D.basementF:0)+(st.type==='villa'?0.12:0));basis=''}
+  else if(st.type==='house'||st.type==='villa'){
+    const build=(D.floors[st.floor].n*D.floorCost400+(st.bs?D.basementCost400:0))*(size/400)*(st.type==='villa'?D.villaF:1);
+    mid=land+build;basis='قيمة الأرض حوالي '+fmt(land/1000)+' ألف + البناء حوالي '+fmt(build/1000)+' ألف'}
   else {mid=land*D.type[st.type].f;basis=''}
   const lo=mid*(1-D.spread),hi=mid*(1+D.spread);
   const r=$('valRes');r.hidden=false;
   $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':'')+' · '+area.n+' ('+area.g+') · '+size+' م² · '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?' · '+D.floors[st.floor].t+(st.bs?' + سرداب':''):'');
   $('resMin').textContent=fmt(lo/1000)+' ألف';$('resMax').textContent=fmt(hi/1000)+' ألف';
-  $('resPpm').textContent=basis||('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(area.src==='list'?' حسب العروض الحالية في السوق':''));
+  $('resPpm').textContent=(basis?basis+' · ':'')+('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(area.src==='list'?' حسب العروض الحالية في السوق':''));
   $('resNote').textContent='تقدير مبدئي من متوسطات السوق (تحديث '+D.updated+') وما يعتبر تثمين رسمي. السعر الفعلي يختلف حسب حالة البناء والتشطيب والموقع الدقيق.';
   $('resBar').style.width='0';setTimeout(()=>$('resBar').style.width='100%',60);
   countUp($('resMid'),Math.round(mid/1000)*1000);
