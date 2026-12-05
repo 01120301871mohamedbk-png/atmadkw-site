@@ -136,7 +136,7 @@ $('calcBtn').addEventListener('click',()=>{
   let mid,basis;
   let ppm=(area.src==='list'?area.ppm*(1-D.listDisc):area.ppm);
   const isGov=area.mixed&&st.plot==='gov';if(isGov)ppm*=D.govF;
-  const bld=(fl,bs,sz,villa)=>((D.floors[fl]?D.floors[fl].n:2.5)*D.floorCost400+(bs?D.basementCost400:0))*(sz/400)*(villa?D.villaF:1);
+  const bld=(fl,bs,sz,villa)=>((D.floors[fl]?D.floors[fl].n:2.5)*D.floorCost400+(bs?D.basementCost400:0))*Math.pow(sz/400,D.floorExp||1)*(villa?D.villaF:1);
   // المقارنة: أسعار المكتب الفعلية أولاً، وإلا عروض المواقع (بعد الخصم). القطعة تأثيرها محدود بـ blockCap
   let compsUsed=0,compsReal=false,blockAdj=0;
   const effOf=(c,disc)=>{const landC=c.p*(1-disc)-bld(c.fl,c.bs,c.sz,false);return landC/(c.sz*D.sizeF(c.sz)*D.pos[c.pos||'inner'].f)};
