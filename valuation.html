@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=val1">
+<link rel="stylesheet" href="css/site.css?v=val2">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K03S87M5B3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K03S87M5B3');</script>
 </head>
@@ -79,6 +79,8 @@
         <div class="fld full" id="plotFld" hidden><label>نوع القطعة <em>المنطقة فيها حكومي وقسائم</em></label>
           <div class="chipsel" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div></div>
         <div class="fld"><label for="sizeIn">المساحة (متر مربع)</label><input id="sizeIn" type="number" inputmode="numeric" min="100" max="5000" placeholder="مثلاً 400"></div>
+        <div class="fld full" id="floorFld"><label>عدد الأدوار</label>
+          <div class="chipsel" id="floorSel"><button type="button" data-v="f1">دور واحد</button><button type="button" data-v="f2" class="on">دورين</button><button type="button" data-v="f25">دورين ونص</button><button type="button" data-v="f3">3 أدوار</button><button type="button" data-v="f35">3 أدوار ونص</button><button type="button" data-v="bs" class="tog">+ سرداب</button></div></div>
         <div class="fld full" id="posFld"><label>الموقع</label>
           <div class="chipsel" id="posSel">
             <button type="button" data-v="inner" class="on">شارع واحد</button><button type="button" data-v="corner">زاوية</button><button type="button" data-v="two">بطن وظهر</button><button type="button" data-v="main">شارع رئيسي</button>
@@ -143,7 +145,7 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=3"></script>
-<script src="js/valuation.js?v=3"></script>
+<script src="js/valuation-data.js?v=4"></script>
+<script src="js/valuation.js?v=4"></script>
 </body>
 </html>

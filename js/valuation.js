@@ -1,7 +1,7 @@
 (function(){
 const D=window.VAL_DATA; if(!D) return;
 const $=id=>document.getElementById(id);
-const st={type:'house',pos:'inner',plot:'plot',desc:''};
+const st={type:'house',pos:'inner',plot:'plot',floor:'f2',bs:false,desc:''};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const norm=s=>(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 const toLatin=s=>(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
@@ -24,9 +24,12 @@ function bindChips(id,key,cb){
 }
 function setChip(id,key,v){
   st[key]=v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  if(key==='type'){ $('rentFld').hidden=v!=='bldg'; }
+  if(key==='type'){ $('rentFld').hidden=v!=='bldg'; const f=$('floorFld'); if(f) f.hidden=!(v==='house'||v==='villa'); }
 }
 bindChips('typeSel','type');bindChips('posSel','pos');bindChips('plotSel','plot');
+$('floorSel').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v==='bs'){st.bs=!st.bs;b.classList.toggle('on',st.bs)}else setFloor(b.dataset.v)}));
+function setFloor(v){st.floor=v;$('floorSel').querySelectorAll('button:not(.tog)').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
+function setBs(v){st.bs=v;$('floorSel').querySelector('.tog').classList.toggle('on',v)}
 function curArea(){return D.areas.find(a=>norm(a.n)===norm($('areaIn').value))||null}
 function syncPlot(){const a=curArea();$('plotFld').hidden=!(a&&a.mixed)}
 $('areaIn').addEventListener('input',syncPlot);$('areaIn').addEventListener('change',syncPlot);
@@ -40,6 +43,12 @@ function parse(raw){
   else if(/هدام|قديم/.test(t)){setChip('typeSel','type','old');got.push('بيت قديم')}
   else if(/ارض|قسيمه/.test(t)){setChip('typeSel','type','land');got.push('أرض')}
   else if(/بيت|منزل|بيتي/.test(t)){setChip('typeSel','type','house');got.push('بيت')}
+  if(/(3|ثلاث|تلات)\s*(ادوار|دور)\s*و\s*نص/.test(t))setFloor('f35');
+  else if(/(3|ثلاث|تلات)\s*(ادوار|دور)/.test(t)){setFloor('f3');got.push('3 أدوار')}
+  else if(/دورين\s*و\s*(نص|ربع)/.test(t)){setFloor('f25');got.push('دورين ونص')}
+  else if(/دورين/.test(t)){setFloor('f2');got.push('دورين')}
+  else if(/دور واحد|ارضي فقط/.test(t)){setFloor('f1');got.push('دور واحد')}
+  if(/سرداب|قبو/.test(t)){setBs(true);got.push('سرداب')}
   if(/بطن\s*و\s*ظهر/.test(t)){setChip('posSel','pos','two');got.push('بطن وظهر')}
   else if(/زاويه|زاوية|ركن/.test(t)){setChip('posSel','pos','corner');got.push('زاوية')}
   else if(/رئيسي|شارع عام|طريق/.test(t)){setChip('posSel','pos','main');got.push('شارع رئيسي')}
@@ -115,17 +124,18 @@ $('calcBtn').addEventListener('click',()=>{
   const land=ppm*D.sizeF(size)*D.pos[st.pos].f*size;
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
   else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
+  else if(st.type==='house'||st.type==='villa'){mid=land*(D.floors[st.floor].f+(st.bs?D.basementF:0)+(st.type==='villa'?0.12:0));basis=''}
   else {mid=land*D.type[st.type].f;basis=''}
   const lo=mid*(1-D.spread),hi=mid*(1+D.spread);
   const r=$('valRes');r.hidden=false;
-  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':'')+' · '+area.n+' ('+area.g+') · '+size+' م² · '+D.pos[st.pos].t;
+  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':'')+' · '+area.n+' ('+area.g+') · '+size+' م² · '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?' · '+D.floors[st.floor].t+(st.bs?' + سرداب':''):'');
   $('resMin').textContent=fmt(lo/1000)+' ألف';$('resMax').textContent=fmt(hi/1000)+' ألف';
   $('resPpm').textContent=basis||('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(area.src==='list'?' حسب العروض الحالية في السوق':''));
   $('resNote').textContent='تقدير مبدئي من متوسطات السوق (تحديث '+D.updated+') وما يعتبر تثمين رسمي. السعر الفعلي يختلف حسب حالة البناء والتشطيب والموقع الدقيق.';
   $('resBar').style.width='0';setTimeout(()=>$('resBar').style.width='100%',60);
   countUp($('resMid'),Math.round(mid/1000)*1000);
   const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n'+
-    '- النوع: '+D.type[st.type].t+(isGov?' (حكومي)':'')+'\n- المنطقة: '+area.n+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
+    '- النوع: '+D.type[st.type].t+(isGov?' (حكومي)':'')+'\n- المنطقة: '+area.n+((st.type==='house'||st.type==='villa')?'\n- الأدوار: '+D.floors[st.floor].t+(st.bs?' + سرداب':''):'')+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
     (st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+
     '\n- التقييم المبدئي: '+fmt(lo/1000)+' - '+fmt(hi/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
   $('waBtn').href='https://wa.me/96598926543?text='+encodeURIComponent(msg);

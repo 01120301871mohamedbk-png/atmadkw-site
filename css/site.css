@@ -622,3 +622,4 @@ body.t-sold{background:#14050A}
   .val-res{padding:28px 16px;border-radius:22px}
   .orb{width:104px;height:104px}
 }
+.chipsel button.tog{border-style:dashed}.chipsel button.tog.on{background:var(--gold);border-color:var(--gold);color:#1b1409;border-style:solid}
