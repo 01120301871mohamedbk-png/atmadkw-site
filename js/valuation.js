@@ -165,9 +165,9 @@ $('calcBtn').addEventListener('click',()=>{
   if(!(st.type==='house'||st.type==='villa'))mid+=blockAdj;
   const shown=Math.floor((mid-D.startBelow)/5000)*5000;
   const r=$('valRes');r.hidden=false;
-  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':'')+' · '+area.n+' ق'+block+' ('+area.g+') · '+size+' م² · '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?' · '+D.floors[st.floor].t+(st.bs?' + سرداب':''):'');
+  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':'')+' في '+area.n+'، قطعة '+block+'، مساحة '+size+' م²، '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?'، '+D.floors[st.floor].t+(st.bs?' وسرداب':''):'');
   
-  $('resPpm').textContent=(basis?basis+' · ':'')+('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(compsReal?' حسب صفقات حقيقية في المنطقة':area.src==='moj'?' حسب صفقات وزارة العدل والعروض الحالية':''));
+  $('resPpm').textContent=(basis?basis+'. ':'')+('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(compsReal?' حسب صفقات حقيقية في المنطقة':area.src==='moj'?' حسب صفقات وزارة العدل والعروض الحالية':''));
   $('resNote').textContent='تقدير مبدئي من متوسطات السوق (تحديث '+D.updated+') وما يعتبر تثمين رسمي. السعر الفعلي يختلف حسب حالة البناء والتشطيب والموقع الدقيق.';
   
   countUp($('resMid'),shown);
