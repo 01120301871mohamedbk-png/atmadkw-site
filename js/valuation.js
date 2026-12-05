@@ -134,7 +134,7 @@ $('calcBtn').addEventListener('click',()=>{
   err('');$('areaIn').value=area.n;
   const rent=+toLatin($('rentIn').value);
   let mid,basis;
-  let ppm=(area.blocks&&area.blocks[block]?area.blocks[block]:1)*(area.src==='list'?area.ppm*(1-D.listDisc):area.ppm);
+  let ppm=(area.src==='list'?area.ppm*(1-D.listDisc):area.ppm);
   const isGov=area.mixed&&st.plot==='gov';if(isGov)ppm*=D.govF;
   const bld=(fl,bs,sz,villa)=>((D.floors[fl]?D.floors[fl].n:2.5)*D.floorCost400+(bs?D.basementCost400:0))*(sz/400)*(villa?D.villaF:1);
   // المقارنة: أسعار المكتب الفعلية أولاً، وإلا عروض المواقع (بعد الخصم). القطعة تأثيرها محدود بـ blockCap
@@ -154,6 +154,8 @@ $('calcBtn').addEventListener('click',()=>{
   }
   let ff=0;st.feats.forEach(k=>ff+=D.feats[k].f);ff=Math.max(-D.featCap,Math.min(D.featCap,ff));
   const land=(1+ff)*ppm*D.sizeF(size)*D.pos[st.pos].f*size;
+  // أسعار القطع من صفقات وزارة العدل: تأثيرها محدود بـ 5000 د.ك
+  if(!blockAdj&&area.blocks&&area.blocks[block])blockAdj=Math.max(-D.blockCap,Math.min(D.blockCap,(area.blocks[block]-1)*land));
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
   else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
   else if(st.type==='house'||st.type==='villa'){
@@ -165,7 +167,7 @@ $('calcBtn').addEventListener('click',()=>{
   const r=$('valRes');r.hidden=false;
   $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':'')+' · '+area.n+' ق'+block+' ('+area.g+') · '+size+' م² · '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?' · '+D.floors[st.floor].t+(st.bs?' + سرداب':''):'');
   
-  $('resPpm').textContent=(basis?basis+' · ':'')+('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(compsReal?' حسب صفقات حقيقية في المنطقة':compsUsed?' حسب '+compsUsed+' عروض مشابهة في السوق':''));
+  $('resPpm').textContent=(basis?basis+' · ':'')+('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(compsReal?' حسب صفقات حقيقية في المنطقة':area.src==='moj'?' حسب صفقات وزارة العدل والعروض الحالية':''));
   $('resNote').textContent='تقدير مبدئي من متوسطات السوق (تحديث '+D.updated+') وما يعتبر تثمين رسمي. السعر الفعلي يختلف حسب حالة البناء والتشطيب والموقع الدقيق.';
   
   countUp($('resMid'),shown);
