@@ -76,10 +76,12 @@
             <button type="button" data-v="house" class="on">بيت</button><button type="button" data-v="land">أرض / قسيمة</button><button type="button" data-v="villa">فيلا حديثة</button><button type="button" data-v="old">بيت قديم (هدام)</button><button type="button" data-v="bldg">عمارة</button>
           </div></div>
         <div class="fld"><label for="areaIn">المنطقة</label><input id="areaIn" list="areaList" placeholder="اكتب أو اختر المنطقة" autocomplete="off"><datalist id="areaList"></datalist></div>
+        <div class="fld full" id="plotFld" hidden><label>نوع القطعة <em>المنطقة فيها حكومي وقسائم</em></label>
+          <div class="chipsel" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div></div>
         <div class="fld"><label for="sizeIn">المساحة (متر مربع)</label><input id="sizeIn" type="number" inputmode="numeric" min="100" max="5000" placeholder="مثلاً 400"></div>
         <div class="fld full" id="posFld"><label>الموقع</label>
           <div class="chipsel" id="posSel">
-            <button type="button" data-v="inner" class="on">شارع داخلي</button><button type="button" data-v="corner">زاوية</button><button type="button" data-v="two">بطن وظهر</button><button type="button" data-v="main">شارع رئيسي</button>
+            <button type="button" data-v="inner" class="on">شارع واحد</button><button type="button" data-v="corner">زاوية</button><button type="button" data-v="two">بطن وظهر</button><button type="button" data-v="main">شارع رئيسي</button>
           </div></div>
         <div class="fld full" id="rentFld" hidden><label for="rentIn">الإيجار الشهري للعمارة كاملة (د.ك) <em>اختياري، يخلي التقييم أدق</em></label><input id="rentIn" type="number" inputmode="numeric" placeholder="مثلاً 3500"></div>
       </div>
@@ -141,7 +143,7 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=2"></script>
-<script src="js/valuation.js?v=2"></script>
+<script src="js/valuation-data.js?v=3"></script>
+<script src="js/valuation.js?v=3"></script>
 </body>
 </html>

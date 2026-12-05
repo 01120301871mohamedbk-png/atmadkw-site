@@ -1,7 +1,7 @@
 (function(){
 const D=window.VAL_DATA; if(!D) return;
 const $=id=>document.getElementById(id);
-const st={type:'house',pos:'inner',desc:''};
+const st={type:'house',pos:'inner',plot:'plot',desc:''};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const norm=s=>(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 const toLatin=s=>(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
@@ -26,7 +26,10 @@ function setChip(id,key,v){
   st[key]=v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   if(key==='type'){ $('rentFld').hidden=v!=='bldg'; }
 }
-bindChips('typeSel','type');bindChips('posSel','pos');
+bindChips('typeSel','type');bindChips('posSel','pos');bindChips('plotSel','plot');
+function curArea(){return D.areas.find(a=>norm(a.n)===norm($('areaIn').value))||null}
+function syncPlot(){const a=curArea();$('plotFld').hidden=!(a&&a.mixed)}
+$('areaIn').addEventListener('input',syncPlot);$('areaIn').addEventListener('change',syncPlot);
 
 // تحليل الوصف (صوت أو كتابة)
 const WORDNUM=[[/الف(ين)?\s*و\s*خمس?م(ي|ائ)ه/,1500],[/الفين/,2000],[/الف/,1000],[/تسعم(ي|ائ)ه/,900],[/ثمانم(ي|ائ)ه|ثمنم(ي|ائ)ه/,800],[/سبعم(ي|ائ)ه\s*و\s*خمسين/,750],[/سبعم(ي|ائ)ه/,700],[/ستم(ي|ائ)ه/,600],[/خمسم(ي|ائ)ه/,500],[/(اربع|أربع)م(ي|ائ)ه/,400],[/ثلاثم(ي|ائ)ه\s*و\s*خمسه?\s*و\s*سبعين/,375],[/(ثلاث|تلات|ثلث)م(ي|ائ)ه/,300]];
@@ -48,7 +51,10 @@ function parse(raw){
   if(size){$('sizeIn').value=size;got.push(size+' م²')}
   // الإيجار
   const r=t.match(/(ايجار|دخل)[^\d]{0,15}(\d{3,6})/);if(r){$('rentIn').value=r[2];got.push('إيجار '+r[2])}
+  if(/حكومي|حكومه|اسكان/.test(t)){setChip('plotSel','plot','gov');got.push('بيت حكومي')}
+  else if(/قسيمه/.test(t)){setChip('plotSel','plot','plot')}
   const a=findArea(t);if(a){$('areaIn').value=a.n;got.push(a.n)}
+  syncPlot();
   st.desc=raw.trim();
   return got;
 }
@@ -104,21 +110,22 @@ $('calcBtn').addEventListener('click',()=>{
   err('');$('areaIn').value=area.n;
   const rent=+toLatin($('rentIn').value);
   let mid,basis;
-  const ppm=area.src==='list'?area.ppm*(1-D.listDisc):area.ppm;
+  let ppm=area.src==='list'?area.ppm*(1-D.listDisc):area.ppm;
+  const isGov=area.mixed&&st.plot==='gov';if(isGov)ppm*=D.govF;
   const land=ppm*D.sizeF(size)*D.pos[st.pos].f*size;
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
   else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
   else {mid=land*D.type[st.type].f;basis=''}
   const lo=mid*(1-D.spread),hi=mid*(1+D.spread);
   const r=$('valRes');r.hidden=false;
-  $('resSub').textContent=D.type[st.type].t+' · '+area.n+' ('+area.g+') · '+size+' م² · '+D.pos[st.pos].t;
+  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':'')+' · '+area.n+' ('+area.g+') · '+size+' م² · '+D.pos[st.pos].t;
   $('resMin').textContent=fmt(lo/1000)+' ألف';$('resMax').textContent=fmt(hi/1000)+' ألف';
-  $('resPpm').textContent=basis||('متوسط سعر المتر في '+area.n+' حوالي '+fmt(area.ppm)+' د.ك');
+  $('resPpm').textContent=basis||('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(area.src==='list'?' حسب العروض الحالية في السوق':''));
   $('resNote').textContent='تقدير مبدئي من متوسطات السوق (تحديث '+D.updated+') وما يعتبر تثمين رسمي. السعر الفعلي يختلف حسب حالة البناء والتشطيب والموقع الدقيق.';
   $('resBar').style.width='0';setTimeout(()=>$('resBar').style.width='100%',60);
   countUp($('resMid'),Math.round(mid/1000)*1000);
   const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n'+
-    '- النوع: '+D.type[st.type].t+'\n- المنطقة: '+area.n+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
+    '- النوع: '+D.type[st.type].t+(isGov?' (حكومي)':'')+'\n- المنطقة: '+area.n+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
     (st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+
     '\n- التقييم المبدئي: '+fmt(lo/1000)+' - '+fmt(hi/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
   $('waBtn').href='https://wa.me/96598926543?text='+encodeURIComponent(msg);
