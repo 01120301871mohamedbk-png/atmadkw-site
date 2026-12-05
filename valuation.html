@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=val2">
+<link rel="stylesheet" href="css/site.css?v=val4">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K03S87M5B3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K03S87M5B3');</script>
 </head>
@@ -86,6 +86,8 @@
           <div class="chipsel" id="posSel">
             <button type="button" data-v="inner">شارع واحد</button><button type="button" data-v="corner">زاوية</button><button type="button" data-v="two">بطن وظهر</button><button type="button" data-v="main">شارع رئيسي</button>
           </div></div>
+        <div class="fld full"><label>مميزات الموقع <em>اختياري، اختر اللي ينطبق</em></label>
+          <div class="chipsel multi" id="featSel"></div></div>
         <div class="fld full" id="rentFld" hidden><label for="rentIn">الإيجار الشهري للعمارة كاملة (د.ك) <em>اختياري، يخلي التقييم أدق</em></label><input id="rentIn" type="number" inputmode="numeric" placeholder="مثلاً 3500"></div>
       </div>
       <div class="ferr" id="ferr" hidden></div>
@@ -93,13 +95,10 @@
     </div>
 
     <div class="val-res" id="valRes" hidden>
-      <div class="res-top">القيمة التقريبية لعقارك</div>
+      <div class="res-top">تقييم عقارك التقريبي</div>
       <div class="res-sub" id="resSub"></div>
       <div class="res-num"><span id="resMid">0</span><small>د.ك</small></div>
-      <div class="res-range">
-        <div class="bar"><i id="resBar"></i></div>
-        <div class="ends"><span>من <b id="resMin"></b></span><span>إلى <b id="resMax"></b></span></div>
-      </div>
+      <div class="res-approx">تقريباً، والسعر النهائي يتحدد بعد معاينة العقار</div>
       <div class="res-ppm" id="resPpm"></div>
       <div class="res-cta">
         <b>تبي تقييم دقيق؟</b>
@@ -146,7 +145,7 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=7"></script>
-<script src="js/valuation.js?v=8"></script>
+<script src="js/valuation-data.js?v=10"></script>
+<script src="js/valuation.js?v=12"></script>
 </body>
 </html>
