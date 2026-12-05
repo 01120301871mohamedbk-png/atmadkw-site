@@ -1,0 +1,129 @@
+(function(){
+const D=window.VAL_DATA; if(!D) return;
+const $=id=>document.getElementById(id);
+const st={type:'house',pos:'inner',desc:''};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const norm=s=>(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const toLatin=s=>(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+
+// قائمة المناطق
+const dl=$('areaList');
+D.areas.forEach(a=>{const o=document.createElement('option');o.value=a.n;o.label=a.g;dl.appendChild(o)});
+function findArea(txt){
+  const t=' '+norm(txt)+' ';let best=null,len=0;
+  D.areas.forEach(a=>[a.n,...a.a].forEach(k=>{
+    const nk=norm(k), bare=nk.replace(/^ال/,'');
+    [nk,bare].forEach(x=>{ if(x.length>=3 && t.includes(x) && x.length>len){best=a;len=x.length} });
+  }));
+  return best;
+}
+
+// اختيار الشيبس
+function bindChips(id,key,cb){
+  $(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{setChip(id,key,b.dataset.v);cb&&cb()}));
+}
+function setChip(id,key,v){
+  st[key]=v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  if(key==='type'){ $('rentFld').hidden=v!=='bldg'; }
+}
+bindChips('typeSel','type');bindChips('posSel','pos');
+
+// تحليل الوصف (صوت أو كتابة)
+const WORDNUM=[[/الف(ين)?\s*و\s*خمس?م(ي|ائ)ه/,1500],[/الفين/,2000],[/الف/,1000],[/تسعم(ي|ائ)ه/,900],[/ثمانم(ي|ائ)ه|ثمنم(ي|ائ)ه/,800],[/سبعم(ي|ائ)ه\s*و\s*خمسين/,750],[/سبعم(ي|ائ)ه/,700],[/ستم(ي|ائ)ه/,600],[/خمسم(ي|ائ)ه/,500],[/(اربع|أربع)م(ي|ائ)ه/,400],[/ثلاثم(ي|ائ)ه\s*و\s*خمسه?\s*و\s*سبعين/,375],[/(ثلاث|تلات|ثلث)م(ي|ائ)ه/,300]];
+function parse(raw){
+  const t=norm(toLatin(raw));const got=[];
+  if(/عماره|بنايه/.test(t)){setChip('typeSel','type','bldg');got.push('عمارة')}
+  else if(/فيلا|فله|فيله/.test(t)){setChip('typeSel','type','villa');got.push('فيلا')}
+  else if(/هدام|قديم/.test(t)){setChip('typeSel','type','old');got.push('بيت قديم')}
+  else if(/ارض|قسيمه/.test(t)){setChip('typeSel','type','land');got.push('أرض')}
+  else if(/بيت|منزل|بيتي/.test(t)){setChip('typeSel','type','house');got.push('بيت')}
+  if(/بطن\s*و\s*ظهر/.test(t)){setChip('posSel','pos','two');got.push('بطن وظهر')}
+  else if(/زاويه|زاوية|ركن/.test(t)){setChip('posSel','pos','corner');got.push('زاوية')}
+  else if(/رئيسي|شارع عام|طريق/.test(t)){setChip('posSel','pos','main');got.push('شارع رئيسي')}
+  else if(/داخلي|شارع واحد/.test(t)){setChip('posSel','pos','inner');got.push('شارع داخلي')}
+  // المساحة
+  let size=null;const m=t.match(/(\d{3,4})\s*(م|متر|مربع)/)||t.match(/مساحه?\s*(\d{3,4})/)||t.match(/\b(\d{3,4})\b/);
+  if(m){const v=+m[1];if(v>=100&&v<=5000)size=v}
+  if(!size){for(const[r,v]of WORDNUM){if(r.test(t)){size=v;break}}}
+  if(size){$('sizeIn').value=size;got.push(size+' م²')}
+  // الإيجار
+  const r=t.match(/(ايجار|دخل)[^\d]{0,15}(\d{3,6})/);if(r){$('rentIn').value=r[2];got.push('إيجار '+r[2])}
+  const a=findArea(t);if(a){$('areaIn').value=a.n;got.push(a.n)}
+  st.desc=raw.trim();
+  return got;
+}
+function showGot(got,el){
+  el.hidden=false;
+  el.innerHTML='<div class="heard">«'+st.desc.replace(/[<>]/g,'')+'»</div>'+(got.length?'<div class="got">'+got.map(g=>'<span>✓ '+g+'</span>').join('')+'</div><div class="gotok">عبّينا البيانات تحت، راجعها واضغط احسب</div>':'<div class="gotno">ما قدرنا نفهم كل التفاصيل، كمّلها تحت</div>');
+}
+
+// التبويبات
+document.querySelectorAll('.vtab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.vtab').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.vpane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.m));
+}));
+$('parseBtn').addEventListener('click',()=>{
+  const v=$('freeText').value;if(!v.trim())return;
+  const got=parse(v);
+  let box=document.getElementById('textGot');
+  if(!box){box=document.createElement('div');box.id='textGot';box.className='transcript';$('parseBtn').after(box)}
+  showGot(got,box);
+  document.getElementById('typeSel').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+// الصوت
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,listening=false;
+if(!SR){$('noSup').hidden=false;$('orb').classList.add('off')}
+$('orb').addEventListener('click',()=>{
+  if(!SR){document.querySelector('.vtab[data-m=text]').click();return}
+  if(listening){rec&&rec.stop();return}
+  rec=new SR();rec.lang='ar-KW';rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
+  let final='';
+  rec.onstart=()=>{listening=true;$('orb').classList.add('live');$('orbLbl').textContent='نسمعك... تكلم';$('transcript').hidden=false;$('transcript').innerHTML='<div class="heard">...</div>'};
+  rec.onresult=e=>{let s='';for(const r of e.results){s+=r[0].transcript}final=s;$('transcript').innerHTML='<div class="heard">«'+s.replace(/[<>]/g,'')+'»</div>'};
+  rec.onerror=e=>{ $('orbLbl').textContent=e.error==='not-allowed'?'اسمح للمايك من المتصفح':'ما وصلنا صوت، جرّب مرة ثانية'};
+  rec.onend=()=>{listening=false;$('orb').classList.remove('live');
+    if(final){$('orbLbl').textContent='اضغط وتكلم مرة ثانية';showGot(parse(final),$('transcript'));
+      if(window.gtag)gtag('event','valuation_voice')}
+    else if($('orbLbl').textContent==='نسمعك... تكلم'){$('orbLbl').textContent='اضغط وتكلم'}};
+  try{rec.start()}catch(_){}
+});
+
+// الحساب
+function err(m){const e=$('ferr');e.textContent=m;e.hidden=!m}
+function countUp(el,to){
+  const t0=performance.now(),dur=1400;
+  (function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f)})(t0);
+}
+$('calcBtn').addEventListener('click',()=>{
+  const area=D.areas.find(a=>norm(a.n)===norm($('areaIn').value))||findArea($('areaIn').value);
+  const size=+toLatin($('sizeIn').value);
+  if(!area){err('اختر المنطقة من القائمة');$('areaIn').focus();return}
+  if(!size||size<100||size>5000){err('اكتب المساحة بالمتر (مثلاً 400)');$('sizeIn').focus();return}
+  err('');$('areaIn').value=area.n;
+  const rent=+toLatin($('rentIn').value);
+  let mid,basis;
+  const land=area.ppm*D.sizeF(size)*D.pos[st.pos].f*size;
+  if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
+  else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
+  else {mid=land*D.type[st.type].f;basis=''}
+  const lo=mid*(1-D.spread),hi=mid*(1+D.spread);
+  const r=$('valRes');r.hidden=false;
+  $('resSub').textContent=D.type[st.type].t+' · '+area.n+' ('+area.g+') · '+size+' م² · '+D.pos[st.pos].t;
+  $('resMin').textContent=fmt(lo/1000)+' ألف';$('resMax').textContent=fmt(hi/1000)+' ألف';
+  $('resPpm').textContent=basis||('متوسط سعر المتر في '+area.n+' حوالي '+fmt(area.ppm)+' د.ك');
+  $('resNote').textContent='تقدير مبدئي من متوسطات السوق (تحديث '+D.updated+') وما يعتبر تثمين رسمي. السعر الفعلي يختلف حسب حالة البناء والتشطيب والموقع الدقيق.';
+  $('resBar').style.width='0';setTimeout(()=>$('resBar').style.width='100%',60);
+  countUp($('resMid'),Math.round(mid/1000)*1000);
+  const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n'+
+    '- النوع: '+D.type[st.type].t+'\n- المنطقة: '+area.n+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
+    (st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+
+    '\n- التقييم المبدئي: '+fmt(lo/1000)+' - '+fmt(hi/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
+  $('waBtn').href='https://wa.me/96598926543?text='+encodeURIComponent(msg);
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+  if(window.gtag)gtag('event','valuation_done',{area:area.n,type:st.type});
+});
+$('waBtn').addEventListener('click',()=>{if(window.gtag)gtag('event','valuation_whatsapp')});
+$('againBtn').addEventListener('click',()=>{$('valRes').hidden=true;$('valCard').scrollIntoView({behavior:'smooth'})});
+})();
