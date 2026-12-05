@@ -46,18 +46,19 @@ function parse(raw){
   else if(/هدام|قديم/.test(t)){setChip('typeSel','type','old');got.push('بيت قديم')}
   else if(/ارض|قسيمه/.test(t)){setChip('typeSel','type','land');got.push('أرض')}
   else if(/بيت|منزل|بيتي/.test(t)){setChip('typeSel','type','house');got.push('بيت')}
-  if(/(3|ثلاث|تلات)\s*(ادوار|دور)\s*و\s*نص/.test(t))setFloor('f35');
-  else if(/(3|ثلاث|تلات)\s*(ادوار|دور)/.test(t)){setFloor('f3');got.push('3 أدوار')}
-  else if(/دورين\s*و\s*(نص|ربع)/.test(t)){setFloor('f25');got.push('دورين ونص')}
-  else if(/دورين/.test(t)){setFloor('f2');got.push('دورين')}
-  else if(/دور واحد|ارضي فقط/.test(t)){setFloor('f1');got.push('دور واحد')}
+  const T3='(?:3|ثلاث|ثلاثه|تلات|تلاته)\\s*(?:ادوار|دور)';
+  const fl=[[new RegExp(T3+'\\s*و\\s*نص'),'f35','3 أدوار ونص'],[new RegExp(T3+'\\s*و\\s*ربع'),'f325','3 أدوار وربع'],[new RegExp(T3),'f3','3 أدوار'],
+    [/دورين\s*و\s*نص/,'f25','دورين ونص'],[/دورين\s*و\s*ربع/,'f225','دورين وربع'],[/دورين/,'f2','دورين'],[/دور\s*و\s*ربع/,'f125','دور وربع'],[/دور واحد|ارضي فقط|دور ارضي/,'f1','دور واحد']];
+  for(const[r,v,lbl]of fl){if(r.test(t)){setFloor(v);got.push(lbl);break}}
   if(/سرداب|قبو/.test(t)){setBs(true);got.push('سرداب')}
   if(/ساحه|حديقه/.test(t)){setFeat('sq');got.push('مقابل ساحة')}
   if(/خدمات|جمعيه/.test(t)){setFeat('svc');got.push('قريب من الخدمات')}
   if(/مدخل\s*و\s*مخرج/.test(t)){setFeat('easy');got.push('مدخل ومخرج سهل')}
   if(/ارتداد/.test(t)){setFeat('setb');got.push('ارتداد')}
   if(/مسجد/.test(t)){setFeat('mosque')}
-  if(/بطن\s*و\s*ظهر/.test(t)){setChip('posSel','pos','two');got.push('بطن وظهر')}
+  if(/راس|3 جهات|ثلاث جهات/.test(t)){setChip('posSel','pos','ras');got.push('راس 3 جهات')}
+  else if(/سكه/.test(t)){setChip('posSel','pos','sikka');got.push('شارع وسكة')}
+  else if(/بطن\s*و\s*ظهر/.test(t)){setChip('posSel','pos','two');got.push('بطن وظهر')}
   else if(/زاويه|زاوية|ركن/.test(t)){setChip('posSel','pos','corner');got.push('زاوية')}
   else if(/رئيسي|شارع عام|طريق/.test(t)){setChip('posSel','pos','main');got.push('شارع رئيسي')}
   else if(/داخلي|شارع واحد/.test(t)){setChip('posSel','pos','inner');got.push('شارع داخلي')}
@@ -129,7 +130,7 @@ $('calcBtn').addEventListener('click',()=>{
   if(!block||block<1||block>20){err('اكتب رقم القطعة');$('blockIn').focus();return}
   const needFl=st.type==='house'||st.type==='villa';
   if(needFl&&!st.floor){err('اختر عدد الأدوار');$('floorFld').scrollIntoView({behavior:'smooth',block:'center'});return}
-  if(!st.pos){err('اختر موقع العقار (شارع واحد، زاوية، بطن وظهر، رئيسي)');$('posFld').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!st.pos){err('اختر موقع العقار على الشارع');$('posFld').scrollIntoView({behavior:'smooth',block:'center'});return}
   err('');$('areaIn').value=area.n;
   const rent=+toLatin($('rentIn').value);
   let mid,basis;

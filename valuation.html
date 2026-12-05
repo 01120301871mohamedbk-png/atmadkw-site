@@ -27,6 +27,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=val4">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/valuation.css?v=2">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K03S87M5B3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K03S87M5B3');</script>
 </head>
@@ -39,77 +41,125 @@
     <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
   </div>
 </header>
-<section class="phero t-val">
-  <div class="phero-bg"></div>
-  <div class="wrap">
-    <a class="crumb" href="index.html">→ الرئيسية</a>
-    <div class="pk">مجاني · بدون تسجيل</div>
-    <h1>قيّم عقارك <span>في 30 ثانية</span></h1>
-    <p>قول أو اكتب تفاصيل بيتك أو أرضك أو فيلتك أو عمارتك، ونطلع لك القيمة التقريبية حسب أسعار السوق في منطقتك.</p>
-  </div>
-</section>
-<section class="val-sec">
-  <div class="wrap">
-    <div class="val-card reveal" id="valCard">
-      <div class="val-step"><b>1</b>وصف العقار <em>اختياري</em></div>
-      <p class="val-skip">تقدر تقول أو تكتب التفاصيل ونعبّي البيانات عنك، أو تنزل للخطوة 2 وتختار بنفسك.</p>
-      <div class="vtabs" role="tablist">
-        <button class="vtab on" data-m="voice" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>بالصوت</button>
-        <button class="vtab" data-m="text" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>كتابة</button>
+<main class="vx" id="vx">
+  <header class="vx-head">
+    <a class="vx-back" href="index.html">الرئيسية</a>
+    <h1 class="vx-title"><span class="l1">كم يسوى</span><span class="l2">بيتك؟</span></h1>
+    <p class="vx-lede">ارسم عقارك هنا، ونقيّمه لك حسب أسعار منطقتك. مجاني وما يحتاج تسجيل.</p>
+  </header>
+
+  <div class="vx-grid">
+    <!-- المجسّم الحي: يتغيّر مع كل اختيار -->
+    <aside class="vx-stage" aria-label="رسم عقارك">
+      <div class="vx-board">
+        <svg id="model" viewBox="0 0 360 270" role="img" aria-label="رسم تقريبي للعقار"></svg>
+        <div class="vx-readout" id="readout">اختر التفاصيل وشوف عقارك يتبني قدامك</div>
       </div>
-      <div class="vpane on" data-p="voice">
-        <button class="orb" id="orb" type="button" aria-label="اضغط وتكلم"><span class="ring"></span><span class="ring r2"></span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <div class="orb-lbl" id="orbLbl">اضغط وتكلم</div>
-        <div class="vhint">مثال: «بيت في الروضة 750 متر زاوية»</div>
+    </aside>
+
+    <div class="vx-form" id="valCard">
+      <div class="vx-block vx-say">
+        <h2>قول لنا عن عقارك <small>اختياري</small></h2>
+        <div class="vx-say-row">
+          <button class="vx-mic" id="orb" type="button" aria-label="اضغط وتكلم"><span class="ring"></span><span class="ring r2"></span>
+            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <div class="vx-say-txt">
+            <b id="orbLbl">اضغط وتكلم</b>
+            <span>مثلاً: «بيت في الزهراء قطعة 8، 400 متر زاوية، دورين وسرداب»</span>
+          </div>
+        </div>
+        <div class="vnosup" id="noSup" hidden>المتصفح عندك ما يدعم الصوت. اكتب التفاصيل تحت.</div>
         <div class="transcript" id="transcript" hidden></div>
-        <div class="vnosup" id="noSup" hidden>المتصفح عندك ما يدعم الصوت. استخدم الكتابة، ما تاخذ دقيقة.</div>
-      </div>
-      <div class="vpane" data-p="text">
-        <textarea id="freeText" rows="3" placeholder="مثال: أرض في القادسية 1000 متر بطن وظهر"></textarea>
-        <button class="btn btn-gold sm" id="parseBtn" type="button">اقرأ التفاصيل</button>
+        <details class="vx-type">
+          <summary>أفضّل أكتب</summary>
+          <textarea id="freeText" rows="2" placeholder="اكتب التفاصيل بكلامك"></textarea>
+          <button class="vx-btn-ghost" id="parseBtn" type="button">عبّ البيانات من كلامي</button>
+        </details>
       </div>
 
-      <div class="val-step"><b>2</b>تأكد من البيانات</div>
-      <div class="fgrid">
-        <div class="fld full"><label>نوع العقار</label>
-          <div class="chipsel" id="typeSel">
-            <button type="button" data-v="house" class="on">بيت</button><button type="button" data-v="land">أرض / قسيمة</button><button type="button" data-v="villa">فيلا حديثة</button><button type="button" data-v="old">بيت قديم (هدام)</button><button type="button" data-v="bldg">عمارة</button>
-          </div></div>
-        <div class="fld"><label for="areaIn">المنطقة</label><input id="areaIn" list="areaList" placeholder="اكتب أو اختر المنطقة" autocomplete="off"><datalist id="areaList"></datalist></div>
-        <div class="fld full" id="plotFld" hidden><label>نوع القطعة <em>المنطقة فيها حكومي وقسائم</em></label>
-          <div class="chipsel" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div></div>
-        <div class="fld"><label for="blockIn">القطعة <em>أساسي</em></label><input id="blockIn" type="number" inputmode="numeric" min="1" max="20" placeholder="مثلاً 8"></div>
-        <div class="fld"><label for="sizeIn">المساحة (متر مربع)</label><input id="sizeIn" type="number" inputmode="numeric" min="100" max="5000" placeholder="مثلاً 400"></div>
-        <div class="fld full" id="floorFld"><label>عدد الأدوار <em>أساسي</em></label>
-          <div class="chipsel" id="floorSel"><button type="button" data-v="f1">دور واحد</button><button type="button" data-v="f2">دورين</button><button type="button" data-v="f25">دورين ونص</button><button type="button" data-v="f3">3 أدوار</button><button type="button" data-v="f35">3 أدوار ونص</button><button type="button" data-v="bs" class="tog">+ سرداب</button></div></div>
-        <div class="fld full" id="posFld"><label>الموقع <em>أساسي</em></label>
-          <div class="chipsel" id="posSel">
-            <button type="button" data-v="inner">شارع واحد</button><button type="button" data-v="corner">زاوية</button><button type="button" data-v="two">بطن وظهر</button><button type="button" data-v="main">شارع رئيسي</button>
-          </div></div>
-        <div class="fld full"><label>مميزات الموقع <em>اختياري، اختر اللي ينطبق</em></label>
-          <div class="chipsel multi" id="featSel"></div></div>
-        <div class="fld full" id="rentFld" hidden><label for="rentIn">الإيجار الشهري للعمارة كاملة (د.ك) <em>اختياري، يخلي التقييم أدق</em></label><input id="rentIn" type="number" inputmode="numeric" placeholder="مثلاً 3500"></div>
+      <div class="vx-block">
+        <h2>نوع العقار</h2>
+        <div class="vx-tiles" id="typeSel">
+          <button type="button" data-v="house" class="on"><i class="ic ic-house"></i>بيت</button>
+          <button type="button" data-v="villa"><i class="ic ic-villa"></i>فيلا حديثة</button>
+          <button type="button" data-v="old"><i class="ic ic-old"></i>بيت قديم</button>
+          <button type="button" data-v="land"><i class="ic ic-land"></i>أرض</button>
+          <button type="button" data-v="bldg"><i class="ic ic-bldg"></i>عمارة</button>
+        </div>
       </div>
-      <div class="ferr" id="ferr" hidden></div>
-      <button class="btn btn-gold go" id="calcBtn" type="button">احسب القيمة التقريبية</button>
-    </div>
 
-    <div class="val-res" id="valRes" hidden>
-      <div class="res-top">تقييم عقارك التقريبي</div>
-      <div class="res-sub" id="resSub"></div>
-      <div class="res-num"><span id="resMid">0</span><small>د.ك</small></div>
-      <div class="res-approx">تقريباً، والسعر النهائي يتحدد بعد معاينة العقار</div>
-      <div class="res-ppm" id="resPpm"></div>
-      <div class="res-cta">
-        <b>تبي تقييم دقيق؟</b>
-        <p>الرقم هذا تقدير مبدئي من متوسطات السوق. خبيرنا يراجع عقارك ويعطيك تقييم دقيق مجاناً، وإذا تبي تبيع نسوّق لك.</p>
-        <a class="btn btn-gold" id="waBtn" target="_blank" rel="noopener">خذ تقييم دقيق مجاني على واتساب</a>
-        <button class="again" id="againBtn" type="button">قيّم عقار ثاني</button>
+      <div class="vx-block">
+        <h2>وين؟</h2>
+        <div class="vx-fields">
+          <label class="vx-f vx-f-area"><span>المنطقة</span><input id="areaIn" list="areaList" placeholder="الزهراء" autocomplete="off"><datalist id="areaList"></datalist></label>
+          <label class="vx-f"><span>القطعة</span><input id="blockIn" type="number" inputmode="numeric" min="1" max="20" placeholder="8"></label>
+          <label class="vx-f"><span>المساحة م²</span><input id="sizeIn" type="number" inputmode="numeric" min="100" max="5000" placeholder="400"></label>
+        </div>
+        <div class="vx-sub" id="plotFld" hidden><span class="vx-sublbl">المنطقة فيها حكومي وقسائم</span>
+          <div class="vx-seg" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div></div>
       </div>
-      <div class="res-note" id="resNote"></div>
+
+      <div class="vx-block" id="posFld">
+        <h2>موقعه على الشارع</h2>
+        <div class="vx-tiles vx-pos" id="posSel">
+          <button type="button" data-v="inner"><i class="pp pp-inner"></i>شارع واحد</button>
+          <button type="button" data-v="sikka"><i class="pp pp-sikka"></i>شارع وسكة</button>
+          <button type="button" data-v="corner"><i class="pp pp-corner"></i>زاوية</button>
+          <button type="button" data-v="two"><i class="pp pp-two"></i>بطن وظهر</button>
+          <button type="button" data-v="ras"><i class="pp pp-ras"></i>راس 3 جهات</button>
+          <button type="button" data-v="main"><i class="pp pp-main"></i>شارع رئيسي</button>
+        </div>
+      </div>
+
+      <div class="vx-block" id="floorFld">
+        <h2>كم دور؟</h2>
+        <div class="vx-floors" id="floorSel">
+          <button type="button" data-v="f1"><i style="--n:1"></i>دور</button>
+          <button type="button" data-v="f125"><i style="--n:1.25"></i>دور وربع</button>
+          <button type="button" data-v="f2"><i style="--n:2"></i>دورين</button>
+          <button type="button" data-v="f225"><i style="--n:2.25"></i>دورين وربع</button>
+          <button type="button" data-v="f25"><i style="--n:2.5"></i>دورين ونص</button>
+          <button type="button" data-v="f3"><i style="--n:3"></i>3 أدوار</button>
+          <button type="button" data-v="f325"><i style="--n:3.25"></i>3 وربع</button>
+          <button type="button" data-v="f35"><i style="--n:3.5"></i>3 ونص</button>
+          <button type="button" data-v="bs" class="tog"><i class="bsm"></i>+ سرداب</button>
+        </div>
+      </div>
+
+      <div class="vx-block" id="rentFld" hidden>
+        <h2>الإيجار الشهري <small>اختياري، يخلي تقييم العمارة أدق</small></h2>
+        <label class="vx-f"><span>د.ك شهرياً</span><input id="rentIn" type="number" inputmode="numeric" placeholder="3500"></label>
+      </div>
+
+      <div class="vx-block">
+        <h2>شي يميّز موقعه؟ <small>اختياري</small></h2>
+        <div class="vx-feats" id="featSel"></div>
+      </div>
+
+      <div class="ferr" id="ferr" role="alert" hidden></div>
+      <button class="vx-go" id="calcBtn" type="button"><span>قيّم عقاري</span></button>
     </div>
   </div>
-</section>
+
+  <div class="vx-result" id="valRes" hidden aria-live="polite">
+    <div class="vx-tag">
+      <div class="vx-tag-hole"></div>
+      <div class="vx-tag-top">تقييم عقارك التقريبي</div>
+      <div class="vx-tag-sub" id="resSub"></div>
+      <div class="vx-tag-num"><span id="resMid">0</span><small>د.ك</small></div>
+      <div class="vx-stamp">تقريبي</div>
+      <div class="vx-tag-ppm" id="resPpm"></div>
+    </div>
+    <div class="vx-next">
+      <h3>تبي الرقم الدقيق؟</h3>
+      <p>نعاين عقارك ونعطيك تقييم دقيق مجاناً، وإذا تبي تبيع نسوّق له.</p>
+      <a class="vx-wa" id="waBtn" target="_blank" rel="noopener">أبي تقييم دقيق على واتساب</a>
+      <button class="vx-again" id="againBtn" type="button">قيّم عقار ثاني</button>
+    </div>
+    <p class="vx-note" id="resNote"></p>
+  </div>
+</main>
+
 <footer>
   <div class="wrap">
     <div>© <span id="yr"></span> شركة الإعتماد الدولية العقارية · سجل تجاري 530757 · حولي، شارع تونس، مبنى شركة مينا الكويتية العقارية، الدور 8، مكتب 17 · الكويت</div>
@@ -145,7 +195,8 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=10"></script>
-<script src="js/valuation.js?v=12"></script>
+<script src="js/valuation-data.js?v=12"></script>
+<script src="js/valuation.js?v=15"></script>
+<script src="js/valuation-model.js?v=2"></script>
 </body>
 </html>
