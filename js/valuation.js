@@ -104,7 +104,8 @@ $('calcBtn').addEventListener('click',()=>{
   err('');$('areaIn').value=area.n;
   const rent=+toLatin($('rentIn').value);
   let mid,basis;
-  const land=area.ppm*D.sizeF(size)*D.pos[st.pos].f*size;
+  const ppm=area.src==='list'?area.ppm*(1-D.listDisc):area.ppm;
+  const land=ppm*D.sizeF(size)*D.pos[st.pos].f*size;
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
   else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
   else {mid=land*D.type[st.type].f;basis=''}
