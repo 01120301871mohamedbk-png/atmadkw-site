@@ -164,7 +164,9 @@ $('calcBtn').addEventListener('click',()=>{
       // مباشرة من صفقات بيوت وزارة العدل: بيت معتاد (3 أدوار، شارع واحد) = houseM × المساحة، وبعدين نعدّل الفرق
       const xb=Math.min(270,0.45*area.houseM),landPart=(area.houseM-xb)*size*D.sizeF(size)/1.03;
       const typ=area.houseM*size*D.sizeF(size)/1.03;
-      const flAdj=build-bld('f3',false,size,false);
+      const tF=area.typFl||D.houseTypFloors,tB=area.typBs!=null?area.typBs:D.houseTypBs;
+      const typBuild=(tF*D.floorCost400+tB*D.basementCost400)*Math.pow(size/400,D.floorExp||1);
+      const flAdj=build-typBuild;
       mid=typ+flAdj+landPart*((1+ff)*D.pos[st.pos].f-1)-(isGov?landPart*(1-gF):0)+blockAdj;
     } else mid=land+build+blockAdj;
     basis=''}
