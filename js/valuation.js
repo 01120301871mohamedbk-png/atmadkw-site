@@ -34,7 +34,7 @@ $('floorSel').querySelectorAll('button').forEach(b=>b.addEventListener('click',(
 function setFloor(v){st.floor=v;$('floorSel').querySelectorAll('button:not(.tog)').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
 function setBs(v){st.bs=v;$('floorSel').querySelector('.tog').classList.toggle('on',v)}
 function curArea(){return D.areas.find(a=>norm(a.n)===norm($('areaIn').value))||null}
-function syncPlot(){const a=curArea();$('plotFld').hidden=!(a&&a.mixed)}
+function syncPlot(){const a=curArea();$('plotFld').hidden=!(a&&a.mixed);const h=$('sizeHint');if(h){h.textContent=a&&a.sizes?'المساحات المعتادة في '+a.n+': '+a.sizes:'';h.hidden=!(a&&a.sizes)}}
 $('areaIn').addEventListener('input',syncPlot);$('areaIn').addEventListener('change',syncPlot);
 
 // تحليل الوصف (صوت أو كتابة)
@@ -135,7 +135,7 @@ $('calcBtn').addEventListener('click',()=>{
   const rent=+toLatin($('rentIn').value);
   let mid,basis;
   let ppm=(area.src==='list'?area.ppm*(1-D.listDisc):area.ppm);
-  const isGov=area.mixed&&st.plot==='gov';if(isGov)ppm*=D.govF;
+  const gF=area.govF!=null?area.govF:D.govF;const isGov=area.mixed&&st.plot==='gov';if(isGov)ppm*=gF;
   const bld=(fl,bs,sz,villa)=>((D.floors[fl]?D.floors[fl].n:2.5)*D.floorCost400+(bs?D.basementCost400:0))*Math.pow(sz/400,D.floorExp||1)*(villa?D.villaF:1);
   // المقارنة: أسعار المكتب الفعلية أولاً، وإلا عروض المواقع (بعد الخصم). القطعة تأثيرها محدود بـ blockCap
   let compsUsed=0,compsReal=false,blockAdj=0;
@@ -145,7 +145,7 @@ $('calcBtn').addEventListener('click',()=>{
   if(area.real&&area.real.length){pool=area.real;disc=0;compsReal=true}
   else if(area.comps&&area.comps.length>=3){pool=area.comps;disc=D.listDisc}
   if(pool){
-    ppm=median(pool.map(c=>effOf(c,disc)))*(isGov?D.govF:1);compsUsed=pool.length;
+    ppm=median(pool.map(c=>effOf(c,disc)))*(isGov?gF:1);compsUsed=pool.length;
     const bc=(area.comps||[]).filter(c=>c.b===block);
     if(bc.length>=2&&area.comps.length>=3){
       const all=median(area.comps.map(c=>effOf(c,D.listDisc))),blk=median(bc.map(c=>effOf(c,D.listDisc)));

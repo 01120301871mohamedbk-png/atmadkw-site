@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=val4">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/valuation.css?v=9">
+<link rel="stylesheet" href="css/valuation.css?v=10">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K03S87M5B3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K03S87M5B3');</script>
 </head>
@@ -91,6 +91,7 @@
             <label class="vc-f"><span>القطعة</span><input id="blockIn" type="number" inputmode="numeric" min="1" max="20" placeholder="مثلاً 8"></label>
             <label class="vc-f"><span>المساحة (م²)</span><input id="sizeIn" type="number" inputmode="numeric" min="100" max="5000" placeholder="مثلاً 400"></label>
           </div>
+          <p class="vc-hint" id="sizeHint" hidden></p>
           <div class="vc-sub" id="plotFld" hidden>
             <span>المنطقة فيها بيوت حكومية وقسائم:</span>
             <div class="vc-opts vc-opts-sm" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div>
@@ -214,7 +215,7 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=15"></script>
-<script src="js/valuation.js?v=18"></script>
+<script src="js/valuation-data.js?v=16"></script>
+<script src="js/valuation.js?v=19"></script>
 </body>
 </html>
