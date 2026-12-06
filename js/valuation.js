@@ -169,10 +169,15 @@ $('calcBtn').addEventListener('click',()=>{
   const PF=(area.posF&&area.posF[st.pos])||D.pos[st.pos].f;
   let ff=0;st.feats.forEach(k=>ff+=D.feats[k].f);ff=Math.max(-D.featCap,Math.min(D.featCap,ff));
   const land=(1+ff)*ppm*D.sizeF(size)*PF*size;
+  // الأراضي والهدام: سعر متر أرض خاص (landPpm من عروض الأراضي وصفقات الوزارة) وفروق مواقع أكبر من البيوت (landPos)
+  const LPF=(area.landPosF&&area.landPosF[st.pos])||(D.landPos&&D.landPos[st.pos])||PF;
+  const ppmL=area.landPpm?area.landPpm*lMul:ppm;
+  const landV=(1+ff)*ppmL*D.sizeF(size)*LPF*size;
+  if(st.type==='land'||st.type==='old'||st.type==='bldg')ppm=ppmL;
   // أسعار القطع من صفقات وزارة العدل: تأثيرها محدود بـ 5000 د.ك
   if(!blockAdj&&!inGovB&&!inPlotB&&area.blocks&&area.blocks[block])blockAdj=Math.max(-D.blockCap,Math.min(D.blockCap,(area.blocks[block]-1)*land));
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
-  else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
+  else if(st.type==='bldg'){mid=landV;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
   else if(st.type==='house'||st.type==='villa'){
     const build=bld(st.floor,st.bs,size,st.type==='villa');const FIN=(D.finish&&D.finish[st.fin])||null;
     if(area.houseM&&!compsReal){
@@ -184,9 +189,9 @@ $('calcBtn').addEventListener('click',()=>{
       const flAdj=build-typBuild;
       mid=typ+flAdj+landPart*((1+ff)*PF-1)+landPart*(lMul-1)+blockAdj;
     } else mid=land+build+blockAdj;
-    if(FIN){if(FIN.hadam)mid-=build;else if(FIN.add)mid+=FIN.add*Math.pow(size/300,D.floorExp||1)}
+    if(FIN){if(FIN.hadam)mid=landV+blockAdj;else if(FIN.add)mid+=FIN.add*Math.pow(size/300,D.floorExp||1)}
     basis=''}
-  else {mid=land*D.type[st.type].f;basis=''}
+  else {mid=landV*D.type[st.type].f;basis=''}
   if(!(st.type==='house'||st.type==='villa'))mid+=blockAdj;
   const shown=Math.floor((mid-D.startBelow)/5000)*5000;
   const r=$('valRes');r.hidden=false;
