@@ -1,4 +1,4 @@
-/* صفحة "كم قيمة عقارك؟" — أبيض فخم بسيط: خلفية بيضاء، لون واحد هادي (أخضر زيتي)، خط Readex Pro */
+/* صفحة "كم قيمة عقارك؟" — أبيض فخم بسيط: خلفية بيضاء، لون واحد هادي (أخضر زيتي)، خط الإسكندرية (Alexandria) */
 .t-val{--ol:#4B5D3A;--ol2:#3C4B2E;--olt:#EEF2E8;--ink:#1E2619;--muted:#6B7166;--line:#E6E8E3;--soft:#F7F8F6;
   background:#fff;color:var(--ink);font-family:Alexandria,"IBM Plex Sans Arabic",Cairo,sans-serif}
 .t-val [hidden]{display:none!important}
