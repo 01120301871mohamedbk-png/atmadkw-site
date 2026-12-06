@@ -1,7 +1,7 @@
 (function(){
 const D=window.VAL_DATA; if(!D) return;
 const $=id=>document.getElementById(id);
-const st={type:'house',pos:null,plot:'plot',floor:null,bs:false,desc:'',feats:new Set()};
+const st={type:'house',pos:null,plot:'plot',floor:null,bs:false,fin:'asis',desc:'',feats:new Set()};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const norm=s=>(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 const toLatin=s=>(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
@@ -26,7 +26,7 @@ function setChip(id,key,v){
   st[key]=v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   if(key==='type'){ $('rentFld').hidden=v!=='bldg'; const f=$('floorFld'); if(f) f.hidden=!(v==='house'||v==='villa'); }
 }
-bindChips('typeSel','type');bindChips('posSel','pos');bindChips('plotSel','plot');
+bindChips('typeSel','type');bindChips('posSel','pos');bindChips('plotSel','plot');if($('finSel'))bindChips('finSel','fin');
 Object.entries(D.feats).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.dataset.v=k;b.textContent=v.t;if(v.f<0)b.className='neg';
   b.addEventListener('click',()=>{st.feats.has(k)?st.feats.delete(k):st.feats.add(k);b.classList.toggle('on',st.feats.has(k))});$('featSel').appendChild(b)});
 function setFeat(k){st.feats.add(k);const b=$('featSel').querySelector('[data-v='+k+']');b&&b.classList.add('on')}
@@ -58,6 +58,7 @@ function parse(raw){
   if(/مدخل\s*و\s*مخرج/.test(t)){setFeat('easy');got.push('مدخل ومخرج سهل')}
   if(/ارتداد/.test(t)){setFeat('setb');got.push('ارتداد')}
   if(/مسجد/.test(t)){setFeat('mosque')}
+  if($('finSel')){if(/هدام/.test(t)&&st.type!=='old')setChip('finSel','fin','hadam');else if(/سوبر\s*ديلوكس|ديلوكس|تشطيب\s*(ممتاز|فاخر|راقي)/.test(t))setChip('finSel','fin','lux');else if(/جيد\s*جدا|زين\s*وايد/.test(t))setChip('finSel','fin','vgood');else if(/مجدد|مرمم|تشطيب\s*(جيد|زين|حلو)/.test(t))setChip('finSel','fin','good');else if(/على\s*وضعه|ع\s*وضعه/.test(t))setChip('finSel','fin','asis')}
   if(/راس|3 جهات|ثلاث جهات/.test(t)){setChip('posSel','pos','ras');got.push('راس 3 جهات')}
   else if(/سكه/.test(t)){setChip('posSel','pos','sikka');got.push('شارع وسكة')}
   else if(/بطن\s*و\s*ظهر/.test(t)){setChip('posSel','pos','two');got.push('بطن وظهر')}
@@ -173,7 +174,7 @@ $('calcBtn').addEventListener('click',()=>{
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
   else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
   else if(st.type==='house'||st.type==='villa'){
-    const build=bld(st.floor,st.bs,size,st.type==='villa');
+    const build=bld(st.floor,st.bs,size,st.type==='villa');const FIN=(D.finish&&D.finish[st.fin])||null;
     if(area.houseM&&!compsReal){
       // مباشرة من صفقات بيوت وزارة العدل: بيت معتاد (3 أدوار، شارع واحد) = houseM × المساحة، وبعدين نعدّل الفرق
       const Seff=(area.sizeE&&size>400)?400*Math.pow(size/400,area.sizeE):size*D.sizeF(size)/1.03;const xb=Math.min(270,0.45*area.houseM),landPart=(area.houseM-xb)*Seff;
@@ -183,19 +184,20 @@ $('calcBtn').addEventListener('click',()=>{
       const flAdj=build-typBuild;
       mid=typ+flAdj+landPart*((1+ff)*PF-1)+landPart*(lMul-1)+blockAdj;
     } else mid=land+build+blockAdj;
+    if(FIN){if(FIN.hadam)mid-=build;else if(FIN.add)mid+=FIN.add*Math.pow(size/300,D.floorExp||1)}
     basis=''}
   else {mid=land*D.type[st.type].f;basis=''}
   if(!(st.type==='house'||st.type==='villa'))mid+=blockAdj;
   const shown=Math.floor((mid-D.startBelow)/5000)*5000;
   const r=$('valRes');r.hidden=false;
-  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':isPlotB?' قسيمة':'')+' في '+area.n+'، قطعة '+block+'، مساحة '+size+' م²، '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?'، '+D.floors[st.floor].t+(st.bs?' وسرداب':''):'');
+  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':isPlotB?' قسيمة':'')+' في '+area.n+'، قطعة '+block+'، مساحة '+size+' م²، '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?'، '+D.floors[st.floor].t+(st.bs?' وسرداب':'')+(st.fin&&st.fin!=='asis'&&D.finish&&D.finish[st.fin]?(st.fin==='hadam'?'، هدام':'، تشطيب '+D.finish[st.fin].t):''):'');
   
   $('resPpm').textContent=(basis?basis+'. ':'')+('متوسط سعر المتر في '+area.n+(isGov?' (قطعة بيوت حكومية)':isPlotB?' (قطعة قسايم)':'')+' حوالي '+fmt(ppm)+' د.ك'+(compsReal?' حسب صفقات حقيقية في المنطقة':area.src==='moj'?' حسب صفقات وزارة العدل والعروض الحالية':''));
   $('resNote').textContent='تقدير مبدئي من متوسطات السوق (تحديث '+D.updated+') وما يعتبر تثمين رسمي. السعر الفعلي يختلف حسب حالة البناء والتشطيب والموقع الدقيق.';
   
   countUp($('resMid'),shown);
   const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n'+
-    '- النوع: '+D.type[st.type].t+(isGov?' (حكومي)':isPlotB?' (قسيمة)':'')+'\n- المنطقة: '+area.n+' قطعة '+block+((st.type==='house'||st.type==='villa')?'\n- الأدوار: '+D.floors[st.floor].t+(st.bs?' + سرداب':''):'')+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
+    '- النوع: '+D.type[st.type].t+(isGov?' (حكومي)':isPlotB?' (قسيمة)':'')+'\n- المنطقة: '+area.n+' قطعة '+block+((st.type==='house'||st.type==='villa')?'\n- الأدوار: '+D.floors[st.floor].t+(st.bs?' + سرداب':'')+(D.finish&&D.finish[st.fin]?'\n- التشطيب: '+D.finish[st.fin].t:''):'')+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
     (st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+
     '\n- التقييم المبدئي: حوالي '+fmt(shown/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
   $('waBtn').href='https://wa.me/96598926543?text='+encodeURIComponent(msg);
