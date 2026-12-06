@@ -102,3 +102,7 @@
 .page.t-val section.vw-hero:not(#z){padding-bottom:34px}
 .page.t-val section.vc-result:not(#z){padding:10px 0 80px}
 @media(max-width:700px){.page.t-val section.vw-hero:not(#z){padding:100px 0 22px}}
+.vc-or{display:flex;align-items:center;gap:12px;margin:22px 0 12px;color:var(--muted);font-size:14.5px;font-weight:500}
+.vc-or::before,.vc-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.vc-type textarea{margin-top:0;border:2px solid var(--ol)!important;background:#fff!important;font-size:16.5px;min-height:84px}
+.vc-write{margin-top:12px}

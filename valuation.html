@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=val4">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/valuation.css?v=7">
+<link rel="stylesheet" href="css/valuation.css?v=9">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K03S87M5B3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K03S87M5B3');</script>
 </head>
@@ -66,11 +66,11 @@
           </div>
           <div class="vnosup" id="noSup" hidden>المتصفح عندك ما يدعم الصوت. اكتب التفاصيل تحت.</div>
           <div class="transcript" id="transcript" hidden></div>
-          <details class="vc-type">
-            <summary>أفضّل أكتب التفاصيل</summary>
+          <div class="vc-or"><span>أو اكتب التفاصيل</span></div>
+          <div class="vc-type">
             <textarea id="freeText" rows="2" placeholder="مثلاً: أرض في القادسية قطعة 9، 1000 متر بطن وظهر"></textarea>
-            <button class="vc-btn-line" id="parseBtn" type="button">عبّ البيانات من كلامي</button>
-          </details>
+            <button class="vc-mic vc-write" id="parseBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>عبّ البيانات من كلامي</span></button>
+          </div>
         </div>
       </div>
 
