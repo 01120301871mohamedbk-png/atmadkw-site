@@ -1,132 +1,104 @@
-/* صفحة "اعرف قيمة عقارك" — طابع كلاسيكي جاد: عنّابي داكن + شامبين على حجري فاتح، عناوين أميري */
-.t-val{--ox:#5A1A24;--ox2:#7A2533;--wine:#2B0D12;--champ:#D9C29C;--champ2:#EADBC0;--stone:#F2EFEB;--paper:#FFFFFF;--ink:#221A1C;--muted:#6E6466;--rule:#E2DBD3;
-  background:var(--stone);color:var(--ink);font-family:"IBM Plex Sans Arabic",Cairo,sans-serif}
+/* صفحة "كم قيمة عقارك؟" — أبيض فخم بسيط: خلفية بيضاء، لون واحد هادي (أخضر زيتي)، خط Readex Pro */
+.t-val{--ol:#4B5D3A;--ol2:#3C4B2E;--olt:#EEF2E8;--ink:#1E2619;--muted:#6B7166;--line:#E6E8E3;--soft:#F7F8F6;
+  background:#fff;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",Cairo,sans-serif}
 .t-val [hidden]{display:none!important}
-.t-val .nav:not(.scrolled){background:rgba(43,13,18,.94)}
-.vc-wrap{width:min(1080px,92%);margin-inline:auto}
+.vw-wrap{width:min(760px,90%);margin-inline:auto}
 
-/* البداية */
-.vc-hero{background:linear-gradient(180deg,var(--wine) 0%,var(--ox) 100%);color:#fff;padding:128px 0 0;position:relative}
-.vc-hero::after{content:"";display:block;height:72px;background:var(--stone);margin-top:-1px;clip-path:polygon(0 100%,100% 100%,100% 0,0 100%)}
-.vc-hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end;padding-bottom:8px}
-.vc-kicker{color:var(--champ);font-weight:600;font-size:15px;margin:0 0 14px}
-.vc-hero h1{font-family:Amiri,serif;font-weight:700;font-size:clamp(40px,6.2vw,72px);line-height:1.22;margin:0 0 18px}
-.vc-lede{font-size:18px;line-height:1.9;color:rgba(255,255,255,.82);max-width:48ch;margin:0}
-.vc-trust{list-style:none;padding:0;margin:30px 0 0;display:flex;border-top:1px solid rgba(217,194,156,.35)}
-.vc-trust li{flex:1;padding:16px 0 18px;border-inline-start:1px solid rgba(217,194,156,.35);padding-inline-start:16px}
-.vc-trust li:first-child{border-inline-start:0;padding-inline-start:0}
-.vc-trust b{display:block;font-family:Amiri,serif;font-size:22px;color:var(--champ2);font-weight:700}
-.vc-trust span{font-size:13.5px;color:rgba(255,255,255,.7)}
+.vw-hero{padding:140px 0 34px;text-align:center}
+.vw-hero h1{font-weight:600;font-size:clamp(34px,5.6vw,56px);line-height:1.25;margin:0 0 16px;letter-spacing:-.5px}
+.vw-hero p{font-weight:300;font-size:18px;line-height:1.9;color:var(--muted);max-width:52ch;margin:0 auto}
+.vw-hero .vw-meta{margin-top:14px;font-size:14.5px;font-weight:400;color:var(--ol)}
 
-/* ملف العقار: يتعبّى مع الاختيارات */
-.vc-summary{background:var(--paper);color:var(--ink);border-radius:2px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);margin-bottom:-110px;position:relative;z-index:2;border-top:4px solid var(--champ)}
-.vc-sum-head{font-family:Amiri,serif;font-size:22px;font-weight:700;color:var(--ox);padding:18px 24px 10px;border-bottom:1px solid var(--rule)}
-.vc-summary dl{margin:0;padding:6px 24px}
-.vc-summary dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dotted var(--rule)}
-.vc-summary dl div:last-child{border-bottom:0}
-.vc-summary dt{color:var(--muted);font-size:14.5px}
-.vc-summary dd{margin:0;font-weight:600;font-size:15px;text-align:left;color:#B5ABA8}
-.vc-summary dd.set{color:var(--ox)}
-.vc-sum-foot{background:#FAF8F5;border-top:1px solid var(--rule);padding:12px 24px;font-size:13.5px;color:var(--muted)}
+.vw-form{border:1px solid var(--line);border-radius:20px;padding:8px 36px 34px;box-shadow:0 24px 60px -40px rgba(30,38,25,.35);margin-bottom:30px}
+.vc-step{display:grid;grid-template-columns:36px 1fr;gap:16px;padding:30px 0;border-bottom:1px solid var(--line)}
+.vc-step-n{width:30px;height:30px;border-radius:50%;background:var(--olt);color:var(--ol);display:grid;place-items:center;font-weight:600;font-size:15px;margin-top:2px}
+.vc-step h2{font-weight:600;font-size:21px;margin:0 0 6px;color:var(--ink)}
+.vc-step h2 small{font-weight:400;font-size:13px;color:var(--muted);margin-inline-start:6px}
+.vc-help{color:var(--muted);font-weight:300;font-size:15.5px;line-height:1.8;margin:0 0 16px}
+.vc-lbl{font-size:14px;font-weight:500;color:var(--muted);margin:16px 0 10px}
 
-/* الخطوات */
-.vc-body{padding:150px 0 40px}
-.vc-form{max-width:760px}
-.vc-step{display:grid;grid-template-columns:56px 1fr;gap:22px;padding:34px 0;border-bottom:1px solid var(--rule)}
-.vc-step:first-child{padding-top:0}
-.vc-step-n{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ox);color:var(--ox);display:grid;place-items:center;font-family:Amiri,serif;font-size:22px;font-weight:700;background:var(--paper)}
-.vc-step h2{font-family:Amiri,serif;font-weight:700;font-size:28px;margin:4px 0 8px;color:var(--wine)}
-.vc-step h2 small{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;font-size:13px;color:var(--muted);margin-inline-start:8px}
-.vc-help{color:var(--muted);font-size:15.5px;line-height:1.8;margin:0 0 16px}
-.vc-lbl{font-size:14.5px;font-weight:600;color:var(--muted);margin:14px 0 10px}
-
-.vc-voice-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.vc-mic{position:relative;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--ox);color:#fff;border-radius:999px;padding:12px 22px 12px 26px;font:600 16px "IBM Plex Sans Arabic",sans-serif;transition:background .2s}
-.vc-mic:hover{background:var(--ox2)}
-.vc-mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.vc-mic .ring{position:absolute;inset:0;border-radius:999px;border:2px solid var(--ox);opacity:0}
-.vc-mic.live{background:var(--wine)}
-.vc-mic.live .ring{animation:vcr 1.4s ease-out infinite}
+.vc-voice-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vc-mic{position:relative;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--ol);color:#fff;border-radius:999px;padding:12px 22px;font:500 16px "Readex Pro",sans-serif;transition:background .2s}
+.vc-mic:hover{background:var(--ol2)}
+.vc-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vc-mic .ring{position:absolute;inset:0;border-radius:999px;border:2px solid var(--ol);opacity:0}
+.vc-mic.live{background:var(--ol2)}
+.vc-mic.live .ring{animation:vwr 1.4s ease-out infinite}
 .vc-mic.off{opacity:.5}
-@keyframes vcr{from{transform:scale(1);opacity:.8}to{transform:scale(1.25,1.6);opacity:0}}
-.vc-eg{font-size:14px;color:var(--muted)}
+@keyframes vwr{from{transform:scale(1);opacity:.7}to{transform:scale(1.18,1.5);opacity:0}}
+.vc-eg{font-size:14px;font-weight:300;color:var(--muted)}
 .vc-type{margin-top:16px}
-.vc-type summary{cursor:pointer;color:var(--ox);font-weight:600;font-size:15px;width:max-content}
-.vc-type textarea{width:100%;margin-top:12px;border:1px solid var(--rule);background:var(--paper);padding:14px 16px;font:500 16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);resize:vertical;border-radius:2px}
-.vc-type textarea:focus{outline:0;border-color:var(--ox)}
-.vc-btn-line{margin-top:10px;border:1px solid var(--ox);background:transparent;color:var(--ox);padding:9px 18px;font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;border-radius:2px}
-.t-val .transcript{margin-top:16px;background:var(--paper);border-inline-start:3px solid var(--champ);padding:14px 16px}
-.t-val .transcript .heard{font-family:Amiri,serif;font-size:18px;color:var(--wine)}
+.vc-type summary{cursor:pointer;color:var(--ol);font-weight:500;font-size:15px;width:max-content}
+.vc-type textarea{width:100%;margin-top:12px;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:14px 16px;font:400 16px "Readex Pro",sans-serif;color:var(--ink);resize:vertical}
+.vc-type textarea:focus{outline:0;border-color:var(--ol);background:#fff}
+.vc-btn-line{margin-top:10px;border:1px solid var(--ol);background:#fff;color:var(--ol);border-radius:999px;padding:9px 18px;font:500 15px "Readex Pro",sans-serif;cursor:pointer}
+.t-val .transcript{margin-top:16px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.t-val .transcript .heard{font-weight:500;color:var(--ink)}
 .t-val .transcript .got{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.t-val .transcript .got span{border:1px solid var(--rule);background:#FAF8F5;color:var(--ink);padding:3px 10px;font-size:13px;border-radius:2px}
+.t-val .transcript .got span{background:var(--olt);color:var(--ol2);border-radius:999px;padding:3px 11px;font-size:13px}
 .t-val .transcript .gotok,.t-val .transcript .gotno{font-size:13.5px;margin-top:8px;color:var(--muted)}
-.t-val .vnosup{margin-top:12px;font-size:14px;background:#F6EAE6;color:var(--wine);padding:10px 14px}
+.t-val .vnosup{margin-top:12px;font-size:14px;background:var(--soft);border-radius:10px;padding:10px 14px;color:var(--muted)}
 
-/* خيارات */
 .vc-opts{display:flex;flex-wrap:wrap;gap:8px}
-.vc-opts button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:11px 18px;font:500 15.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;border-radius:2px;transition:border-color .15s,background .15s,color .15s}
-.vc-opts button:hover{border-color:var(--ox)}
-.vc-opts button.on{background:var(--ox);border-color:var(--ox);color:#fff}
+.vc-opts button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font:400 15px "Readex Pro",sans-serif;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.vc-opts button:hover{border-color:var(--ol)}
+.vc-opts button.on{background:var(--ol);border-color:var(--ol);color:#fff}
 .vc-opts button.tog{border-style:dashed}
-.vc-opts button.tog.on{border-style:solid;background:var(--wine);border-color:var(--wine)}
-.vc-opts button.neg.on{background:#5b4a4c;border-color:#5b4a4c}
-.vc-opts-sm button{padding:8px 14px;font-size:14.5px}
+.vc-opts button.tog.on{border-style:solid}
+.vc-opts-sm button{padding:8px 15px;font-size:14.5px}
 .vc-opts-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.vc-opts-grid button{text-align:right;padding:14px 16px}
-.vc-opts-grid b{display:block;font-weight:600;font-size:16px}
-.vc-opts-grid small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
-.vc-opts-grid button.on small{color:rgba(255,255,255,.75)}
-.vc-opts button:focus-visible,.vc-go:focus-visible,.vc-mic:focus-visible,.vc-wa:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.vc-opts-grid button{border-radius:14px;text-align:right;padding:14px 16px}
+.vc-opts-grid b{display:block;font-weight:500;font-size:15.5px}
+.vc-opts-grid small{display:block;font-size:12.5px;font-weight:300;color:var(--muted);margin-top:3px}
+.vc-opts-grid button.on small{color:rgba(255,255,255,.8)}
+.vc-opts button:focus-visible,.vc-go:focus-visible,.vc-mic:focus-visible,.vc-wa:focus-visible{outline:2px solid var(--ol);outline-offset:3px}
 
-.vc-fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:22px}
-.vc-f{display:flex;flex-direction:column;gap:8px}
-.vc-f span{font-size:14.5px;font-weight:600;color:var(--muted)}
-.vc-f input{width:100%;border:1px solid var(--rule);background:var(--paper);padding:13px 14px;font:600 17px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);border-radius:2px}
-.vc-f input:focus{outline:0;border-color:var(--ox);box-shadow:0 0 0 3px rgba(90,26,36,.12)}
+.vc-fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:20px}
+.vc-f{display:flex;flex-direction:column;gap:7px}
+.vc-f span{font-size:14px;font-weight:500;color:var(--muted)}
+.vc-f input{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:13px 14px;font:500 17px "Readex Pro",sans-serif;color:var(--ink)}
+.vc-f input:focus{outline:0;border-color:var(--ol);background:#fff}
 .vc-sub{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
 
-.t-val .ferr{margin:22px 0 0;color:#9B1C1C;font-weight:600}
-.vc-go{margin-top:30px;width:100%;border:0;cursor:pointer;background:var(--ox);color:#fff;font:700 24px Amiri,serif;padding:18px;border-radius:2px;border-bottom:3px solid var(--champ);transition:background .2s}
-.vc-go:hover{background:var(--ox2)}
+.t-val .ferr{margin:22px 0 0;color:#A12C2C;font-weight:500}
+.vc-go{margin-top:28px;width:100%;border:0;cursor:pointer;background:var(--ol);color:#fff;border-radius:14px;font:600 19px "Readex Pro",sans-serif;padding:18px;transition:background .2s}
+.vc-go:hover{background:var(--ol2)}
 
-/* النتيجة: شهادة تقييم */
-.vc-result{padding:30px 0 80px}
-.vc-result .vc-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.vc-cert{position:relative;background:var(--paper);padding:34px 36px 28px;border:1px solid var(--champ);outline:6px double var(--champ2);outline-offset:-14px;box-shadow:0 30px 60px -35px rgba(43,13,18,.45);animation:vcin .6s ease both}
-@keyframes vcin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.vc-cert-head{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted);padding:6px 10px 14px;border-bottom:1px solid var(--rule)}
-.vc-cert-head span:first-child{font-family:Amiri,serif;font-size:17px;color:var(--ox);font-weight:700}
-.vc-cert-for{font-size:15px;color:var(--ink);line-height:1.8;margin:16px 10px 0;max-width:34ch}
-.vc-cert-val{margin:18px 10px 4px}
+/* النتيجة */
+.vc-result{padding:10px 0 80px}
+.vc-result .vw-wrap{display:block}
+.vc-cert{background:var(--soft);border-radius:20px;padding:34px 34px 26px;text-align:center;animation:vwin .5s ease both}
+@keyframes vwin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.vc-cert-head{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted)}
+.vc-cert-head span:first-child{color:var(--ol);font-weight:500}
+.vc-cert-for{font-size:15.5px;color:var(--ink);line-height:1.8;margin:18px auto 0;max-width:46ch}
+.vc-cert-val{margin:14px 0 4px}
 .vc-cert-cap{font-size:14px;color:var(--muted)}
-.vc-cert-num{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;color:var(--wine);font-size:clamp(44px,8vw,78px);line-height:1.15;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
-.vc-cert-num small{font-size:.32em;color:var(--ox);margin-inline-start:10px;font-weight:600}
-.vc-cert-basis{margin:6px 10px 0;font-size:14px;color:var(--muted);line-height:1.8;max-width:46ch}
-.vc-cert-seal{position:absolute;left:40px;top:96px;width:96px;height:96px;border-radius:50%;border:2px solid var(--ox);display:grid;place-items:center;color:var(--ox);transform:rotate(-14deg);opacity:.85;
-  box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--ox);font-family:Amiri,serif;font-weight:700;font-size:16px;text-align:center;line-height:1.3;animation:vcseal .45s .5s both cubic-bezier(.2,1.6,.4,1)}
-@keyframes vcseal{from{transform:rotate(-14deg) scale(1.8);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.85}}
-.vc-cert-note{margin:18px 10px 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.8}
-.vc-next h3{font-family:Amiri,serif;font-size:32px;margin:0 0 8px;color:var(--wine)}
-.vc-next p{font-size:16.5px;line-height:1.9;color:var(--muted);margin:0 0 20px}
-.vc-wa{display:inline-flex;justify-content:center;width:100%;background:var(--ox);color:#fff;font-weight:600;font-size:17px;padding:16px 20px;border-radius:2px;border-bottom:3px solid var(--champ)}
-.vc-wa:hover{background:var(--ox2)}
-.vc-again{display:block;margin-top:14px;background:none;border:0;color:var(--ox);font:600 15px "IBM Plex Sans Arabic",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+.vc-cert-num{font-weight:600;color:var(--ink);font-size:clamp(46px,9vw,80px);line-height:1.15;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.vc-cert-num small{font-size:.3em;color:var(--ol);margin-inline-start:10px;font-weight:500;letter-spacing:0}
+.vc-cert-basis{margin:8px auto 0;font-size:14px;font-weight:300;color:var(--muted);line-height:1.8;max-width:50ch}
+.vc-cert-note{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;font-weight:300;color:var(--muted);line-height:1.8}
+.vc-next{text-align:center;margin-top:34px}
+.vc-next h3{font-weight:600;font-size:24px;margin:0 0 8px}
+.vc-next p{font-weight:300;font-size:16px;line-height:1.9;color:var(--muted);margin:0 auto 20px;max-width:46ch}
+.vc-wa{display:inline-flex;justify-content:center;width:100%;max-width:420px;background:var(--ol);color:#fff;font-weight:500;font-size:17px;padding:16px 20px;border-radius:14px}
+.vc-wa:hover{background:var(--ol2)}
+.vc-again{display:block;margin:14px auto 0;background:none;border:0;color:var(--ol);font:500 15px "Readex Pro",sans-serif;cursor:pointer;padding:0}
 
-@media(max-width:900px){
-  .vc-hero{padding-top:96px}
-  .vc-hero-in{grid-template-columns:1fr;gap:28px}
-  .vc-trust li{padding-inline-start:10px}
-  .vc-trust b{font-size:18px}.vc-trust span{font-size:12.5px}
-  .vc-summary{margin-bottom:-60px}
-  .vc-body{padding-top:96px}
-  .vc-step{grid-template-columns:40px 1fr;gap:14px;padding:28px 0}
-  .vc-step-n{width:36px;height:36px;font-size:18px}
-  .vc-step h2{font-size:24px}
+@media(max-width:700px){
+  .vw-hero{padding:104px 0 22px}
+  .vw-hero p{font-size:16px}
+  .vw-form{padding:4px 18px 24px;border-radius:16px}
+  .vc-step{grid-template-columns:28px 1fr;gap:12px;padding:24px 0}
+  .vc-step-n{width:26px;height:26px;font-size:13px}
+  .vc-step h2{font-size:19px}
   .vc-opts-grid{grid-template-columns:repeat(2,1fr)}
   .vc-fields{grid-template-columns:1fr 1fr}.vc-f-area{grid-column:1/-1}
-  .vc-result .vc-wrap{grid-template-columns:1fr}
-  .vc-cert{padding:28px 22px 22px}
-  .vc-cert-seal{width:60px;height:60px;font-size:11.5px;top:22px;left:18px}
-  .vc-cert-head span:last-child{display:none}
+  .vc-cert{padding:26px 18px 20px}
+  .vw-wrap{width:92%}
 }
-@media(prefers-reduced-motion:reduce){.vc-cert,.vc-cert-seal,.vc-mic .ring{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.vc-cert,.vc-mic .ring{animation:none!important}}
+.page.t-val section.vc-body:not(#z){padding:0 0 10px}
+.page.t-val section.vw-hero:not(#z){padding-bottom:34px}
+.page.t-val section.vc-result:not(#z){padding:10px 0 80px}
+@media(max-width:700px){.page.t-val section.vw-hero:not(#z){padding:100px 0 22px}}
