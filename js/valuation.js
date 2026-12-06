@@ -159,8 +159,9 @@ $('calcBtn').addEventListener('click',()=>{
     const typ0=area.houseM*size*D.sizeF(size)/1.03;
     ppm=Math.max(area.ppm,(typ0-typB0)/(size*D.sizeF(size)))*(isGov?gF:1);
   }
+  const PF=(area.posF&&area.posF[st.pos])||D.pos[st.pos].f;
   let ff=0;st.feats.forEach(k=>ff+=D.feats[k].f);ff=Math.max(-D.featCap,Math.min(D.featCap,ff));
-  const land=(1+ff)*ppm*D.sizeF(size)*D.pos[st.pos].f*size;
+  const land=(1+ff)*ppm*D.sizeF(size)*PF*size;
   // أسعار القطع من صفقات وزارة العدل: تأثيرها محدود بـ 5000 د.ك
   if(!blockAdj&&area.blocks&&area.blocks[block])blockAdj=Math.max(-D.blockCap,Math.min(D.blockCap,(area.blocks[block]-1)*land));
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
@@ -174,7 +175,7 @@ $('calcBtn').addEventListener('click',()=>{
       const tF=area.typFl||D.houseTypFloors,tB=area.typBs!=null?area.typBs:D.houseTypBs;
       const typBuild=(tF*D.floorCost400+tB*D.basementCost400)*Math.pow(size/400,D.floorExp||1);
       const flAdj=build-typBuild;
-      mid=typ+flAdj+landPart*((1+ff)*D.pos[st.pos].f-1)-(isGov?landPart*(1-gF):0)+blockAdj;
+      mid=typ+flAdj+landPart*((1+ff)*PF-1)-(isGov?landPart*(1-gF):0)+blockAdj;
     } else mid=land+build+blockAdj;
     basis=''}
   else {mid=land*D.type[st.type].f;basis=''}
