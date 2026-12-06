@@ -156,7 +156,7 @@ $('calcBtn').addEventListener('click',()=>{
   if(area.houseM&&!compsReal){
     const tF0=area.typFl||D.houseTypFloors,tB0=area.typBs!=null?area.typBs:D.houseTypBs;
     const typB0=(tF0*D.floorCost400+tB0*D.basementCost400)*Math.pow(size/400,D.floorExp||1);
-    const typ0=area.houseM*size*D.sizeF(size)/1.03;
+    const typ0=area.houseM*((area.sizeE&&size>400)?400*Math.pow(size/400,area.sizeE):size*D.sizeF(size)/1.03);
     ppm=Math.max(area.ppm,(typ0-typB0)/(size*D.sizeF(size)))*(isGov?gF:1);
   }
   const PF=(area.posF&&area.posF[st.pos])||D.pos[st.pos].f;
@@ -170,8 +170,8 @@ $('calcBtn').addEventListener('click',()=>{
     const build=bld(st.floor,st.bs,size,st.type==='villa');
     if(area.houseM&&!compsReal){
       // مباشرة من صفقات بيوت وزارة العدل: بيت معتاد (3 أدوار، شارع واحد) = houseM × المساحة، وبعدين نعدّل الفرق
-      const xb=Math.min(270,0.45*area.houseM),landPart=(area.houseM-xb)*size*D.sizeF(size)/1.03;
-      const typ=area.houseM*size*D.sizeF(size)/1.03;
+      const Seff=(area.sizeE&&size>400)?400*Math.pow(size/400,area.sizeE):size*D.sizeF(size)/1.03;const xb=Math.min(270,0.45*area.houseM),landPart=(area.houseM-xb)*Seff;
+      const typ=area.houseM*Seff;
       const tF=area.typFl||D.houseTypFloors,tB=area.typBs!=null?area.typBs:D.houseTypBs;
       const typBuild=(tF*D.floorCost400+tB*D.basementCost400)*Math.pow(size/400,D.floorExp||1);
       const flAdj=build-typBuild;
