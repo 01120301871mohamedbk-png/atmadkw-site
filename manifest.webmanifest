@@ -1,0 +1,26 @@
+{
+  "name": "الاعتماد الدولية العقارية",
+  "short_name": "الاعتماد",
+  "description": "عقارات للبيع في الكويت، وقيّم بيتك أو أرضك ببلاش خلال دقيقة",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0E2458",
+  "icons": [
+    {"src": "/img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/img/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "قيّم عقارك", "short_name": "التقييم", "url": "/valuation.html?source=app", "icons": [{"src": "/img/app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "عقارات للبيع", "short_name": "للبيع", "url": "/for-sale.html?source=app", "icons": [{"src": "/img/app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "اعرض أو اطلب عقار", "short_name": "اعرض/اطلب", "url": "/request.html?source=app", "icons": [{"src": "/img/app/icon-192.png", "sizes": "192x192"}]}
+  ],
+  "categories": ["business", "lifestyle"]
+}

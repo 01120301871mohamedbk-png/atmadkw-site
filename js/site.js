@@ -78,3 +78,21 @@ document.addEventListener('click',function(e){
   if(/wa\.me\/96598926543|api\.whatsapp\.com/.test(h))gtag('event','whatsapp_click',{link_location:where,page_name:page});
   else if(h.indexOf('tel:')===0)gtag('event','phone_click',{link_location:where,page_name:page});
 },true);
+
+// تطبيق الاعتماد (PWA): تسجيل الـ service worker وزرار "ثبّت التطبيق" في الأندرويد
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+(function(){
+  var ev=null,KEY='atmadAppHide';
+  function hidden(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();ev=e;if(hidden()||document.getElementById('appPill'))return;
+    var p=document.createElement('div');p.id='appPill';p.setAttribute('role','dialog');p.setAttribute('aria-label','تثبيت التطبيق');
+    p.innerHTML='<img src="img/app/icon-192.png" alt=""><span><b>ثبّت تطبيق الاعتماد</b><small>العروض والتقييم على جوالك</small></span><button type="button" class="ap-go">تثبيت</button><button type="button" class="ap-x" aria-label="إغلاق">×</button>';
+    p.style.cssText='position:fixed;z-index:9999;left:12px;right:12px;bottom:84px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #DCE3EC;border-radius:16px;padding:10px 12px;box-shadow:0 18px 40px -16px rgba(14,36,88,.45);font-family:inherit;direction:rtl;max-width:460px;margin:0 auto';
+    var s=document.createElement('style');s.textContent='#appPill img{width:42px;height:42px;border-radius:50%}#appPill span{flex:1;line-height:1.35}#appPill b{display:block;font-size:15px;color:#0E2458}#appPill small{font-size:12.5px;color:#556885}#appPill .ap-go{border:0;background:#1D4395;color:#fff;border-radius:999px;padding:9px 18px;font:600 14px inherit;cursor:pointer}#appPill .ap-x{border:0;background:none;font-size:22px;color:#556885;cursor:pointer;padding:0 4px}';
+    document.head.appendChild(s);document.body.appendChild(p);
+    p.querySelector('.ap-go').onclick=function(){p.remove();if(ev){ev.prompt();ev.userChoice.then(function(c){if(window.gtag)gtag('event','app_install_'+c.outcome)});ev=null}};
+    p.querySelector('.ap-x').onclick=function(){p.remove();try{localStorage.setItem(KEY,'1')}catch(e){}};
+  });
+  window.addEventListener('appinstalled',function(){var p=document.getElementById('appPill');if(p)p.remove();if(window.gtag)gtag('event','app_installed')});
+})();
