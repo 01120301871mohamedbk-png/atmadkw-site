@@ -152,6 +152,13 @@ $('calcBtn').addEventListener('click',()=>{
       blockAdj=Math.max(-D.blockCap,Math.min(D.blockCap,(blk-all)*size));
     }
   }
+  // لو المنطقة ليها houseM: سعر متر الأرض = (البيت المعتاد − قيمة بنائه المعتادة) عشان الأرض والهدام يمشوا مع البيوت
+  if(area.houseM&&!compsReal){
+    const tF0=area.typFl||D.houseTypFloors,tB0=area.typBs!=null?area.typBs:D.houseTypBs;
+    const typB0=(tF0*D.floorCost400+tB0*D.basementCost400)*Math.pow(size/400,D.floorExp||1);
+    const typ0=area.houseM*size*D.sizeF(size)/1.03;
+    ppm=Math.max(area.ppm,(typ0-typB0)/(size*D.sizeF(size)))*(isGov?gF:1);
+  }
   let ff=0;st.feats.forEach(k=>ff+=D.feats[k].f);ff=Math.max(-D.featCap,Math.min(D.featCap,ff));
   const land=(1+ff)*ppm*D.sizeF(size)*D.pos[st.pos].f*size;
   // أسعار القطع من صفقات وزارة العدل: تأثيرها محدود بـ 5000 د.ك
