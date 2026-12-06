@@ -160,7 +160,14 @@ $('calcBtn').addEventListener('click',()=>{
   else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
   else if(st.type==='house'||st.type==='villa'){
     const build=bld(st.floor,st.bs,size,st.type==='villa');
-    mid=land+build+blockAdj;basis=''}
+    if(area.houseM&&!compsReal){
+      // مباشرة من صفقات بيوت وزارة العدل: بيت معتاد (3 أدوار، شارع واحد) = houseM × المساحة، وبعدين نعدّل الفرق
+      const xb=Math.min(270,0.45*area.houseM),landPart=(area.houseM-xb)*size*D.sizeF(size)/1.03;
+      const typ=area.houseM*size*D.sizeF(size)/1.03;
+      const flAdj=build-bld('f3',false,size,false);
+      mid=typ+flAdj+landPart*((1+ff)*D.pos[st.pos].f-1)-(isGov?landPart*(1-gF):0)+blockAdj;
+    } else mid=land+build+blockAdj;
+    basis=''}
   else {mid=land*D.type[st.type].f;basis=''}
   if(!(st.type==='house'||st.type==='villa'))mid+=blockAdj;
   const shown=Math.floor((mid-D.startBelow)/5000)*5000;
