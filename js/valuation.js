@@ -52,6 +52,7 @@ function parse(raw){
   for(const[r,v,lbl]of fl){if(r.test(t)){setFloor(v);got.push(lbl);break}}
   if(/سرداب|قبو/.test(t)){setBs(true);got.push('سرداب')}
   if(/شارع\s*واحد/.test(t)){setFeat('one')}
+  if(/(^|\s)(ع|على|علي)?\s*سد(\s|$|،|\.)/.test(t)){setFeat('sadd');got.push('على سد')}
   if(/ساحه|حديقه/.test(t)){setFeat('sq');got.push('مقابل ساحة')}
   if(/خدمات|جمعيه/.test(t)){setFeat('svc');got.push('قريب من الخدمات')}
   if(/مدخل\s*و\s*مخرج/.test(t)){setFeat('easy');got.push('مدخل ومخرج سهل')}
