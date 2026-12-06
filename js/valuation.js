@@ -51,6 +51,7 @@ function parse(raw){
     [/دورين\s*و\s*نص/,'f25','دورين ونص'],[/دورين\s*و\s*ربع/,'f225','دورين وربع'],[/دورين/,'f2','دورين'],[/دور\s*و\s*ربع/,'f125','دور وربع'],[/دور واحد|ارضي فقط|دور ارضي/,'f1','دور واحد']];
   for(const[r,v,lbl]of fl){if(r.test(t)){setFloor(v);got.push(lbl);break}}
   if(/سرداب|قبو/.test(t)){setBs(true);got.push('سرداب')}
+  if(/شارع\s*واحد/.test(t)){setFeat('one')}
   if(/ساحه|حديقه/.test(t)){setFeat('sq');got.push('مقابل ساحة')}
   if(/خدمات|جمعيه/.test(t)){setFeat('svc');got.push('قريب من الخدمات')}
   if(/مدخل\s*و\s*مخرج/.test(t)){setFeat('easy');got.push('مدخل ومخرج سهل')}
