@@ -80,7 +80,7 @@ document.addEventListener('click',function(e){
 },true);
 
 // تطبيق الاعتماد (PWA): تسجيل الـ service worker وزرار "ثبّت التطبيق" في الأندرويد
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.getRegistration('/').then(function(r){if(!r)return navigator.serviceWorker.register('/sw.js')}).catch(function(){})})}
 (function(){
   var ev=null,KEY='atmadAppHide';
   function hidden(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
@@ -95,4 +95,29 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     p.querySelector('.ap-x').onclick=function(){p.remove();try{localStorage.setItem(KEY,'1')}catch(e){}};
   });
   window.addEventListener('appinstalled',function(){var p=document.getElementById('appPill');if(p)p.remove();if(window.gtag)gtag('event','app_installed')});
+})();
+
+// إشعارات العروض الجديدة (OneSignal): أندرويد/كمبيوتر يطلب الإذن تلقائي، آيفون بس من التطبيق المثبت وبضغطة
+(function(){
+  if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
+  var KEY='atmadPushHide',ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),
+      standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(ios&&!standalone)return; // آيفون مبيدعمش الإشعارات غير من التطبيق المثبت
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  var sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
+  function hidden(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+  OneSignalDeferred.push(async function(OneSignal){
+    await OneSignal.init({appId:'79e470ec-84b9-42a4-995c-3ca7553c1c5c',safari_web_id:'web.onesignal.auto.1560ab56-4a76-4fcb-b8cd-3f5423fe1d6c',
+      serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},notifyButton:{enable:false},welcomeNotification:{disable:false,title:'الاعتماد العقارية',message:'تمام! هيوصلك إشعار بكل عرض جديد'}});
+    if(!OneSignal.Notifications.isPushSupported()||OneSignal.Notifications.permission||Notification.permission!=='default')return;
+    if(!ios){setTimeout(function(){OneSignal.Notifications.requestPermission()},2500);return}
+    if(hidden())return;
+    var p=document.createElement('div');p.id='pushPill';p.setAttribute('role','dialog');p.setAttribute('aria-label','إشعارات العروض');
+    p.innerHTML='<img src="img/app/icon-192.png" alt=""><span><b>إشعار بكل عرض جديد</b><small>أول ما ننزل بيت أو أرض يوصلك على طول</small></span><button type="button" class="ap-go">تفعيل</button><button type="button" class="ap-x" aria-label="إغلاق">×</button>';
+    p.style.cssText='position:fixed;z-index:9999;left:12px;right:12px;bottom:84px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #DCE3EC;border-radius:16px;padding:10px 12px;box-shadow:0 18px 40px -16px rgba(14,36,88,.45);font-family:inherit;direction:rtl;max-width:460px;margin:0 auto';
+    var st=document.createElement('style');st.textContent='#pushPill img{width:42px;height:42px;border-radius:50%}#pushPill span{flex:1;line-height:1.35}#pushPill b{display:block;font-size:15px;color:#0E2458}#pushPill small{font-size:12.5px;color:#556885}#pushPill .ap-go{border:0;background:#CB9C58;color:#fff;border-radius:999px;padding:9px 18px;font:600 14px inherit;cursor:pointer}#pushPill .ap-x{border:0;background:none;font-size:22px;color:#556885;cursor:pointer;padding:0 4px}';
+    document.head.appendChild(st);setTimeout(function(){document.body.appendChild(p)},2500);
+    p.querySelector('.ap-go').onclick=function(){p.remove();OneSignal.Notifications.requestPermission()};
+    p.querySelector('.ap-x').onclick=function(){p.remove();try{localStorage.setItem(KEY,'1')}catch(e){}};
+  });
 })();

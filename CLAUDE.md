@@ -32,3 +32,8 @@
 - manifest.webmanifest + sw.js في الروت، والأيقونات في img/app/. التسجيل وزرار "ثبّت تطبيق الاعتماد" (أندرويد) آخر js/site.js.
 - أي صفحة جديدة لازم يكون في الـ head بتاعها: `<link rel="manifest" href="manifest.webmanifest">` و apple-touch-icon من img/app.
 - sw.js: الصفحات من النت أول، والصور/الملفات من الكاش. لو غيرت طريقة الكاش زوّد رقم V في sw.js.
+
+## إشعارات العروض الجديدة (OneSignal)
+- حساب OneSignal على zmaacobra98، App ID: 79e470ec-84b9-42a4-995c-3ca7553c1c5c. الكود آخر js/site.js، والـ SDK worker متضاف بـ importScripts في أول sw.js (متشلهوش).
+- أندرويد/كمبيوتر: طلب الإذن تلقائي. آيفون: بس من التطبيق المثبت، بشريط "إشعار بكل عرض جديد".
+- قاعدة: بعد أي عرض جديد يتنزل في for-sale.html ابعت إشعار من لوحة OneSignal (Messages → Push → New) بعنوان "عرض جديد: النوع · المنطقة"، وسطر بالسعر/أهم ميزة، وصورة العقار، والرابط https://atmadkw.com/for-sale.html

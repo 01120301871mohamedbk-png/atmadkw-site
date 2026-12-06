@@ -1,5 +1,7 @@
 // تطبيق الاعتماد (PWA): الصفحات من النت أول (عشان العروض الجديدة تطلع على طول)، والصور والملفات من الكاش
-const V='atmad-v1';
+// إشعارات العروض الجديدة (OneSignal) شغالة من نفس الـ service worker
+importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
+const V='atmad-v2';
 const CORE=['/','/index.html','/valuation.html','/for-sale.html','/css/site.css','/js/site.js','/img/logo.png','/img/app/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).catch(()=>{})));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
