@@ -408,6 +408,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 .t-sale{--t1:#0B4D3A;--t2:#16855F;--ac:#3DDC97}
 .t-sold{--t1:#2A0A0F;--t2:#5E1420;--ac:#FF4D5A}
 .t-req{--t1:#0E2458;--t2:#1D4395;--ac:#E3B877}
+.t-valu{--t1:#0E2458;--t2:#1D4395;--ac:#E3B877}
+.tile.big.t-valu .pics{grid-template-columns:1fr;grid-template-rows:1fr}
+.tile.big.t-valu .pics img{object-position:center 35%}
 .t-areas{--t1:#0D2F6E;--t2:#1F5BC8;--ac:#7FB2FF}
 .t-faq{--t1:#0A3440;--t2:#0F6474;--ac:#4FD1DC}
 .t-about{--t1:#0A1630;--t2:#1A2A55;--ac:#E3B877}
