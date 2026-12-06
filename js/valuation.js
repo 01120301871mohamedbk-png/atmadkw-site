@@ -135,7 +135,11 @@ $('calcBtn').addEventListener('click',()=>{
   const rent=+toLatin($('rentIn').value);
   let mid,basis;
   let ppm=(area.src==='list'?area.ppm*(1-D.listDisc):area.ppm);
-  const gF=area.govF!=null?area.govF:D.govF;const isGov=area.mixed&&st.plot==='gov';if(isGov)ppm*=gF;
+  const gF=area.govF!=null?area.govF:D.govF;
+  // نوع القطعة تلقائي: govB قطع بيوت حكومية، plotB قطع قسايم. baseGov = متوسط المنطقة على مستوى الحكومي
+  const inGovB=!!(area.govB&&area.govB.includes(block)),inPlotB=!!(area.plotB&&area.plotB.includes(block));
+  const isGov=inGovB||(area.mixed&&st.plot==='gov'),isPlotB=inPlotB&&!isGov;
+  const lMul=area.baseGov?(isPlotB?1/gF:1):(isGov?gF:1);ppm*=lMul;
   const bld=(fl,bs,sz,villa)=>((D.floors[fl]?D.floors[fl].n:2.5)*D.floorCost400+(bs?D.basementCost400:0))*Math.pow(sz/400,D.floorExp||1)*(villa?D.villaF:1);
   // المقارنة: أسعار المكتب الفعلية أولاً، وإلا عروض المواقع (بعد الخصم). القطعة تأثيرها محدود بـ blockCap
   let compsUsed=0,compsReal=false,blockAdj=0;
@@ -145,7 +149,7 @@ $('calcBtn').addEventListener('click',()=>{
   if(area.real&&area.real.length){pool=area.real;disc=0;compsReal=true}
   else if(area.comps&&area.comps.length>=3){pool=area.comps;disc=D.listDisc}
   if(pool){
-    ppm=median(pool.map(c=>effOf(c,disc)))*(isGov?gF:1);compsUsed=pool.length;
+    ppm=median(pool.map(c=>effOf(c,disc)))*lMul;compsUsed=pool.length;
     const bc=(area.comps||[]).filter(c=>c.b===block);
     if(bc.length>=2&&area.comps.length>=3){
       const all=median(area.comps.map(c=>effOf(c,D.listDisc))),blk=median(bc.map(c=>effOf(c,D.listDisc)));
@@ -157,13 +161,13 @@ $('calcBtn').addEventListener('click',()=>{
     const tF0=area.typFl||D.houseTypFloors,tB0=area.typBs!=null?area.typBs:D.houseTypBs;
     const typB0=(tF0*D.floorCost400+tB0*D.basementCost400)*Math.pow(size/400,D.floorExp||1);
     const typ0=area.houseM*((area.sizeE&&size>400)?400*Math.pow(size/400,area.sizeE):size*D.sizeF(size)/1.03);
-    ppm=Math.max(area.ppm,(typ0-typB0)/(size*D.sizeF(size)))*(isGov?gF:1);
+    ppm=Math.max(area.ppm,(typ0-typB0)/(size*D.sizeF(size)))*lMul;
   }
   const PF=(area.posF&&area.posF[st.pos])||D.pos[st.pos].f;
   let ff=0;st.feats.forEach(k=>ff+=D.feats[k].f);ff=Math.max(-D.featCap,Math.min(D.featCap,ff));
   const land=(1+ff)*ppm*D.sizeF(size)*PF*size;
   // أسعار القطع من صفقات وزارة العدل: تأثيرها محدود بـ 5000 د.ك
-  if(!blockAdj&&area.blocks&&area.blocks[block])blockAdj=Math.max(-D.blockCap,Math.min(D.blockCap,(area.blocks[block]-1)*land));
+  if(!blockAdj&&!inGovB&&!inPlotB&&area.blocks&&area.blocks[block])blockAdj=Math.max(-D.blockCap,Math.min(D.blockCap,(area.blocks[block]-1)*land));
   if(st.type==='bldg'&&rent>0){mid=rent*12/D.bldgYield;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً)'}
   else if(st.type==='bldg'){mid=land;basis='قيمة الأرض فقط، أضف الإيجار الشهري عشان نحسب العمارة بالدخل'}
   else if(st.type==='house'||st.type==='villa'){
@@ -175,21 +179,21 @@ $('calcBtn').addEventListener('click',()=>{
       const tF=area.typFl||D.houseTypFloors,tB=area.typBs!=null?area.typBs:D.houseTypBs;
       const typBuild=(tF*D.floorCost400+tB*D.basementCost400)*Math.pow(size/400,D.floorExp||1);
       const flAdj=build-typBuild;
-      mid=typ+flAdj+landPart*((1+ff)*PF-1)-(isGov?landPart*(1-gF):0)+blockAdj;
+      mid=typ+flAdj+landPart*((1+ff)*PF-1)+landPart*(lMul-1)+blockAdj;
     } else mid=land+build+blockAdj;
     basis=''}
   else {mid=land*D.type[st.type].f;basis=''}
   if(!(st.type==='house'||st.type==='villa'))mid+=blockAdj;
   const shown=Math.floor((mid-D.startBelow)/5000)*5000;
   const r=$('valRes');r.hidden=false;
-  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':'')+' في '+area.n+'، قطعة '+block+'، مساحة '+size+' م²، '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?'، '+D.floors[st.floor].t+(st.bs?' وسرداب':''):'');
+  $('resSub').textContent=D.type[st.type].t+(isGov?' حكومي':isPlotB?' قسيمة':'')+' في '+area.n+'، قطعة '+block+'، مساحة '+size+' م²، '+D.pos[st.pos].t+((st.type==='house'||st.type==='villa')?'، '+D.floors[st.floor].t+(st.bs?' وسرداب':''):'');
   
-  $('resPpm').textContent=(basis?basis+'. ':'')+('متوسط سعر المتر في '+area.n+(isGov?' (حكومي)':'')+' حوالي '+fmt(ppm)+' د.ك'+(compsReal?' حسب صفقات حقيقية في المنطقة':area.src==='moj'?' حسب صفقات وزارة العدل والعروض الحالية':''));
+  $('resPpm').textContent=(basis?basis+'. ':'')+('متوسط سعر المتر في '+area.n+(isGov?' (قطعة بيوت حكومية)':isPlotB?' (قطعة قسايم)':'')+' حوالي '+fmt(ppm)+' د.ك'+(compsReal?' حسب صفقات حقيقية في المنطقة':area.src==='moj'?' حسب صفقات وزارة العدل والعروض الحالية':''));
   $('resNote').textContent='تقدير مبدئي من متوسطات السوق (تحديث '+D.updated+') وما يعتبر تثمين رسمي. السعر الفعلي يختلف حسب حالة البناء والتشطيب والموقع الدقيق.';
   
   countUp($('resMid'),shown);
   const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n'+
-    '- النوع: '+D.type[st.type].t+(isGov?' (حكومي)':'')+'\n- المنطقة: '+area.n+' قطعة '+block+((st.type==='house'||st.type==='villa')?'\n- الأدوار: '+D.floors[st.floor].t+(st.bs?' + سرداب':''):'')+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
+    '- النوع: '+D.type[st.type].t+(isGov?' (حكومي)':isPlotB?' (قسيمة)':'')+'\n- المنطقة: '+area.n+' قطعة '+block+((st.type==='house'||st.type==='villa')?'\n- الأدوار: '+D.floors[st.floor].t+(st.bs?' + سرداب':''):'')+'\n- المساحة: '+size+' م²\n- الموقع: '+D.pos[st.pos].t+
     (st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+
     '\n- التقييم المبدئي: حوالي '+fmt(shown/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
   $('waBtn').href='https://wa.me/96598926543?text='+encodeURIComponent(msg);
