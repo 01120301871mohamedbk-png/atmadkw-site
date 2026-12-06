@@ -107,3 +107,37 @@
 .vc-type textarea{margin-top:0;border:2px solid var(--ol)!important;background:#fff!important;font-size:16.5px;min-height:84px}
 .vc-write{margin-top:12px}
 .vc-hint{margin:12px 0 0;font-size:14px;color:var(--ol);background:var(--olt);border-radius:10px;padding:10px 14px;line-height:1.7}
+
+/* خانات بسيطة على طريقة بوشملان: عنوان داخل الخانة يطلع فوق لما تعبّيها */
+.t-val .bf{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.t-val .bf .fl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t-val .fl,.t-val .dd{position:relative}
+.t-val .fl input,.t-val .dd-btn{width:100%;height:60px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:18px 16px 0;font:500 17px Alexandria,sans-serif;color:var(--ink);text-align:right;transition:border-color .15s}
+.t-val .fl input{-moz-appearance:textfield}
+.t-val .fl input::-webkit-outer-spin-button,.t-val .fl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.t-val .fl-area input{padding-left:44px}
+.t-val .fl label,.t-val .dd-l{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 16px Alexandria,sans-serif;color:var(--muted);pointer-events:none;transition:top .15s,font-size .15s,color .15s}
+.t-val .fl input:focus,.t-val .dd-btn:focus-visible,.t-val .dd.open .dd-btn,.t-val .fl-area.open input{outline:0;border-color:var(--ol)}
+.t-val .fl input:focus+label,.t-val .fl input:not(:placeholder-shown)+label,.t-val .dd.has .dd-l{top:16px;font-size:12.5px;font-weight:500;color:var(--ol)}
+.t-val .dd-btn{display:block;cursor:pointer;padding-left:44px}
+.t-val .dd-v{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-val .dd-ch{position:absolute;left:14px;top:50%;width:22px;height:22px;margin-top:-11px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;cursor:pointer}
+.t-val .fl-area .dd-ch{pointer-events:auto}
+.t-val .dd.open .dd-ch,.t-val .fl-area.open .dd-ch{transform:rotate(180deg);stroke:var(--ol)}
+.t-val .dd-list{position:absolute;z-index:30;top:calc(100% + 6px);right:0;left:0;max-height:300px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 50px -20px rgba(30,38,25,.35);padding:6px}
+.t-val .dd-o{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;border:0;background:none;text-align:right;padding:12px 14px;border-radius:10px;font:400 16px Alexandria,sans-serif;color:var(--ink);cursor:pointer}
+.t-val .dd-o b{font-weight:500}
+.t-val .dd-o small{font-size:13px;color:var(--muted)}
+.t-val .dd-o:hover,.t-val .dd-o.act{background:var(--soft)}
+.t-val .dd-o.on{background:var(--olt);color:var(--ol2)}
+.t-val .dd-o.on b{font-weight:600}
+.t-val .dd-none{padding:14px;color:var(--muted);font-size:15px}
+.t-val .bf .vc-hint{margin:-4px 2px 0}
+.t-val #floorFld{display:flex;flex-direction:column;gap:12px}
+.t-val .sw{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:16px;color:var(--ink);width:max-content}
+.t-val .sw input{position:absolute;opacity:0;width:1px;height:1px}
+.t-val .sw-t{width:46px;height:26px;border-radius:999px;background:#D9DDD4;position:relative;transition:background .2s;flex:none}
+.t-val .sw-t::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:right .2s}
+.t-val .sw input:checked+.sw-t{background:var(--ol)}
+.t-val .sw input:checked+.sw-t::after{right:23px}
+.t-val .sw input:focus-visible+.sw-t{outline:2px solid var(--ol);outline-offset:3px}

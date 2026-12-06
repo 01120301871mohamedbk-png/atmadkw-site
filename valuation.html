@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=val4">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/valuation.css?v=10">
+<link rel="stylesheet" href="css/valuation.css?v=11">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K03S87M5B3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K03S87M5B3');</script>
 </head>
@@ -77,64 +77,59 @@
       <div class="vc-step">
         <div class="vc-step-n">٢</div>
         <div class="vc-step-c">
-          <h2>العقار ومكانه</h2>
-          <div class="vc-lbl">نوع العقار</div>
-          <div class="vc-opts" id="typeSel">
-            <button type="button" data-v="house" class="on">بيت</button>
-            <button type="button" data-v="villa">فيلا حديثة</button>
-            <button type="button" data-v="old">بيت قديم (هدام)</button>
-            <button type="button" data-v="land">أرض</button>
-            <button type="button" data-v="bldg">عمارة</button>
-          </div>
-          <div class="vc-fields">
-            <label class="vc-f vc-f-area"><span>المنطقة</span><input id="areaIn" list="areaList" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="areaList"></datalist></label>
-            <label class="vc-f"><span>القطعة</span><input id="blockIn" type="number" inputmode="numeric" min="1" max="20" placeholder="مثلاً 8"></label>
-            <label class="vc-f"><span>المساحة (م²)</span><input id="sizeIn" type="number" inputmode="numeric" min="100" max="5000" placeholder="مثلاً 400"></label>
-          </div>
-          <p class="vc-hint" id="sizeHint" hidden></p>
-          <div class="vc-sub" id="plotFld" hidden>
-            <span>المنطقة فيها بيوت حكومية وقسائم:</span>
-            <div class="vc-opts vc-opts-sm" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="vc-step" id="posFld">
-        <div class="vc-step-n">٣</div>
-        <div class="vc-step-c">
-          <h2>موقعه على الشارع</h2>
-          <div class="vc-opts vc-opts-grid" id="posSel">
-            <button type="button" data-v="inner"><b>شارع واحد</b><small>واجهة على شارع داخلي</small></button>
-            <button type="button" data-v="sikka"><b>شارع وسكة</b><small>شارع وممر جانبي</small></button>
-            <button type="button" data-v="corner"><b>زاوية</b><small>على شارعين</small></button>
-            <button type="button" data-v="two"><b>بطن وظهر</b><small>شارع قدام وشارع ورا</small></button>
-            <button type="button" data-v="ras"><b>راس</b><small>مفتوح من 3 جهات</small></button>
-            <button type="button" data-v="main"><b>شارع رئيسي</b><small>على طريق رئيسي</small></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="vc-step" id="floorFld">
-        <div class="vc-step-n">٤</div>
-        <div class="vc-step-c">
-          <h2>البناء</h2>
-          <div class="vc-lbl">عدد الأدوار</div>
-          <div class="vc-opts" id="floorSel">
-            <button type="button" data-v="f1">دور</button>
-            <button type="button" data-v="f125">دور وربع</button>
-            <button type="button" data-v="f2">دورين</button>
-            <button type="button" data-v="f225">دورين وربع</button>
-            <button type="button" data-v="f25">دورين ونص</button>
-            <button type="button" data-v="f3">3 أدوار</button>
-            <button type="button" data-v="f325">3 وربع</button>
-            <button type="button" data-v="f35">3 ونص</button>
-            <button type="button" data-v="bs" class="tog">+ سرداب</button>
+          <h2>تفاصيل العقار</h2>
+          <div class="bf">
+            <div class="dd" data-for="typeSel" data-label="نوع العقار"></div>
+            <div class="vc-opts" id="typeSel" hidden>
+              <button type="button" data-v="house" class="on">بيت</button>
+              <button type="button" data-v="villa">فيلا حديثة</button>
+              <button type="button" data-v="old">بيت قديم (هدام)</button>
+              <button type="button" data-v="land">أرض</button>
+              <button type="button" data-v="bldg">عمارة</button>
+            </div>
+            <div class="fl fl-area" id="areaBox"><input id="areaIn" placeholder=" " autocomplete="off" role="combobox" aria-expanded="false" aria-controls="areaDD"><label for="areaIn">المنطقة</label><svg class="dd-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><div class="dd-list" id="areaDD" role="listbox" hidden></div></div>
+            <datalist id="areaList"></datalist>
+            <div class="fl-row">
+              <div class="fl"><input id="blockIn" type="number" inputmode="numeric" min="1" max="20" placeholder=" "><label for="blockIn">القطعة</label></div>
+              <div class="fl"><input id="sizeIn" type="number" inputmode="numeric" min="100" max="5000" placeholder=" "><label for="sizeIn">المساحة (م²)</label></div>
+            </div>
+            <p class="vc-hint" id="sizeHint" hidden></p>
+            <div class="vc-sub" id="plotFld" hidden>
+              <span>المنطقة فيها بيوت حكومية وقسائم:</span>
+              <div class="vc-opts vc-opts-sm" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div>
+            </div>
+            <div id="posFld">
+              <div class="dd" data-for="posSel" data-label="موقعه على الشارع"></div>
+              <div class="vc-opts" id="posSel" hidden>
+                <button type="button" data-v="inner"><b>شارع واحد</b><small>واجهة على شارع داخلي</small></button>
+                <button type="button" data-v="sikka"><b>شارع وسكة</b><small>شارع وممر جانبي</small></button>
+                <button type="button" data-v="corner"><b>زاوية</b><small>على شارعين</small></button>
+                <button type="button" data-v="two"><b>بطن وظهر</b><small>شارع قدام وشارع ورا</small></button>
+                <button type="button" data-v="ras"><b>راس</b><small>مفتوح من 3 جهات</small></button>
+                <button type="button" data-v="main"><b>شارع رئيسي</b><small>على طريق رئيسي</small></button>
+              </div>
+            </div>
+            <div id="floorFld">
+              <div class="dd" data-for="floorSel" data-label="عدد الأدوار"></div>
+              <div class="vc-opts" id="floorSel" hidden>
+                <button type="button" data-v="f1">دور</button>
+                <button type="button" data-v="f125">دور وربع</button>
+                <button type="button" data-v="f2">دورين</button>
+                <button type="button" data-v="f225">دورين وربع</button>
+                <button type="button" data-v="f25">دورين ونص</button>
+                <button type="button" data-v="f3">3 أدوار</button>
+                <button type="button" data-v="f325">3 وربع</button>
+                <button type="button" data-v="f35">3 ونص</button>
+                <button type="button" data-v="bs" class="tog">+ سرداب</button>
+              </div>
+              <label class="sw"><input type="checkbox" id="bsChk"><span class="sw-t"></span><span>فيه سرداب</span></label>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="vc-step" id="rentFld" hidden>
-        <div class="vc-step-n">٤</div>
+        <div class="vc-step-n">٣</div>
         <div class="vc-step-c">
           <h2>دخل العمارة <small>اختياري</small></h2>
           <label class="vc-f"><span>الإيجار الشهري للعمارة كاملة (د.ك)</span><input id="rentIn" type="number" inputmode="numeric" placeholder="مثلاً 3500"></label>
@@ -142,7 +137,7 @@
       </div>
 
       <div class="vc-step">
-        <div class="vc-step-n">٥</div>
+        <div class="vc-step-n">٣</div>
         <div class="vc-step-c">
           <h2>مميزات الموقع <small>اختياري</small></h2>
           <div class="vc-opts vc-opts-sm" id="featSel"></div>
@@ -217,5 +212,6 @@
 <script src="js/site.js"></script>
 <script src="js/valuation-data.js?v=41"></script>
 <script src="js/valuation.js?v=28"></script>
+<script src="js/valuation-dd.js?v=1"></script>
 </body>
 </html>
