@@ -142,3 +142,39 @@
 .t-val .sw input:checked+.sw-t{background:var(--ol)}
 .t-val .sw input:checked+.sw-t::after{right:23px}
 .t-val .sw input:focus-visible+.sw-t{outline:2px solid var(--ol);outline-offset:3px}
+
+/* حروف أوضح: أحجام أكبر، ولا وزن خفيف (300)، والرمادي أغمق */
+.t-val{--muted:#3E4D63}
+.t-val .vw-hero h1{font-weight:700}
+.t-val .vw-hero p{font-size:18px;font-weight:400;line-height:1.85}
+.t-val .vw-hero .vw-meta{font-size:16px;font-weight:500}
+.t-val .vc-step h2{font-size:22px;font-weight:700}
+.t-val .vc-step h2 small{font-size:14px;font-weight:500}
+.t-val .vc-step-n{font-size:15px}
+.t-val .vc-help{font-size:17px;font-weight:400;line-height:1.8}
+.t-val .vc-eg{font-size:15.5px;font-weight:400}
+.t-val .vc-or{font-size:16px}
+.t-val .vc-mic{font-size:17px;font-weight:600}
+.t-val .vc-type textarea{font-size:17.5px;font-weight:500}
+.t-val .fl input,.t-val .dd-btn{font-size:18.5px;font-weight:600;height:64px}
+.t-val .fl label,.t-val .dd-l{font-size:17px;font-weight:500}
+.t-val .fl input:focus+label,.t-val .fl input:not(:placeholder-shown)+label,.t-val .dd.has .dd-l{font-size:13.5px;font-weight:600;top:17px}
+.t-val .dd-o{font-size:17.5px;padding:13px 14px}
+.t-val .dd-o b{font-weight:600}
+.t-val .dd-o small{font-size:14px;font-weight:400}
+.t-val .sw{font-size:17.5px;font-weight:500}
+.t-val .vc-opts button{font-size:16px;font-weight:500}
+.t-val .vc-opts-sm button{font-size:15.5px}
+.t-val .vc-hint,.t-val .vc-sub{font-size:15.5px;font-weight:500}
+.t-val .vc-go{font-size:20px;font-weight:700}
+.t-val .vc-cert-head{font-size:15px}
+.t-val .vc-cert-for{font-size:17.5px;font-weight:500}
+.t-val .vc-cert-cap{font-size:16px;font-weight:500}
+.t-val .vc-cert-num{font-weight:700}
+.t-val .vc-cert-basis{font-size:16px;font-weight:400;line-height:1.8}
+.t-val .vc-cert-note{font-size:14px;font-weight:400;line-height:1.8}
+.t-val .vc-next h3{font-size:26px;font-weight:700}
+.t-val .vc-next p{font-size:17.5px;font-weight:400}
+.t-val .vc-wa{font-size:18.5px;font-weight:600}
+.t-val .vc-again{font-size:16.5px;font-weight:600}
+.t-val .ferr{font-size:16px}
