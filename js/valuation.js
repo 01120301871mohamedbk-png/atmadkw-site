@@ -27,7 +27,7 @@ function bindChips(id,key,cb){
 function setChip(id,key,v){
   st[key]=v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   if(key==='type'){ $('rentFld').hidden=v!=='bldg'; const f=$('floorFld'); if(f) f.hidden=!(v==='house'||v==='villa');
-    const inv=isInv(v);D.curList=inv?D.inv:D.areas;$('posFld').hidden=inv;$('posFldInv').hidden=!inv;const bi=$('blockIn');if(bi&&bi.closest('.fl'))bi.closest('.fl').hidden=inv;const bf=$('bldgFld');if(bf)bf.hidden=v!=='bldg';const fs=$('featStep');if(fs)fs.hidden=inv;
+    const inv=isInv(v);D.curList=inv?D.inv:D.areas;$('posFld').hidden=inv;$('posFldInv').hidden=!inv;const bi=$('blockIn');if(bi&&bi.closest('.fl'))bi.closest('.fl').hidden=inv;if(bi&&bi.closest('.fl-row'))bi.closest('.fl-row').style.gridTemplateColumns=inv?'1fr':'';const bf=$('bldgFld');if(bf)bf.hidden=v!=='bldg';const fs=$('featStep');if(fs)fs.hidden=inv;
     const ai=$('areaIn');if(ai.value&&!D.curList.some(a=>norm(a.n)===norm(ai.value))){ai.value='';ai.dispatchEvent(new Event('change'))}
     if(typeof syncPlot==='function')syncPlot(); }
 }
@@ -85,7 +85,7 @@ function parse(raw){
   if(!a){const ia=findArea(t,D.inv);if(ia&&!findArea(t,D.areas)&&!isInv()){setChip('typeSel','type',/عماره|بنايه/.test(t)?'bldg':'inv');got.push(D.type[st.type].t)}a=findArea(t)}
   if(a){$('areaIn').value=a.n;got.push(a.n)}
   if(st.type==='bldg'){if(/هدام/.test(t))setChip('condSel','cond','hadam');else if(/جديد/.test(t))setChip('condSel','cond','new');else if(/قديم/.test(t))setChip('condSel','cond','old');const fm=t.match(/(\d{1,2})\s*(?:دور|ادوار|أدوار)/);if(fm)$('bldgFloors').value=fm[1];if(/سرداب/.test(t))$('bldgBs').checked=true;if(/محل/.test(t))$('bldgShop').checked=true;if(/زاويه/.test(t)&&$('invCorner'))$('invCorner').checked=true}
-  if(isInv()){if(/الخليج|ساحلي|بحر/.test(t)){setChip('posSelInv','ipos','coast')}else if(/دائري|سريع|طريق المطار|طريق الفحيحيل/.test(t)){setChip('posSelInv','ipos','hw')}else if(/رئيسي/.test(t)){setChip('posSelInv','ipos','main')}else if(/داخلي/.test(t)){setChip('posSelInv','ipos','int')}}
+  if(isInv()){if(/الخليج|ساحلي|بحر/.test(t)){setChip('posSelInv','ipos','coast')}else if(/دائري|سريع|طريق المطار|طريق الفحيحيل/.test(t)){setChip('posSelInv','ipos','hw')}else if(/رئيسي/.test(t)){setChip('posSelInv','ipos','main')}else if(/داخلي|شارع واحد/.test(t)){setChip('posSelInv','ipos','int')}}
   syncPlot();
   st.desc=raw.trim();
   return got;
@@ -156,7 +156,7 @@ function calcInv(){
   }
   const shown=Math.floor((mid-D.startBelow)/5000)*5000;
   const r=$('valRes');r.hidden=false;
-  $('resSub').textContent=D.type[st.type].t+' في '+area.n+'، مساحة الأرض '+fmt(size)+' م²، '+posT+(st.type==='bldg'?'، '+(st.cond==='hadam'?'هدام':fl+' أدوار، '+cond.t):'');
+  $('resSub').textContent=D.type[st.type].t+' في '+area.n+'، مساحة الأرض '+fmt(size)+' م²، '+posT+(st.type==='bldg'?'، '+(st.cond==='hadam'?'هدام':fl+' أدوار، '+cond.t+($('bldgBs').checked?'، سرداب':'')+($('bldgShop').checked?'، محل':'')):'');
   $('resPpm').textContent=(basis?basis+'. ':'')+'متوسط سعر متر الاستثماري في '+area.n+' ('+posT+') حوالي '+fmt(ppm)+' د.ك حسب تقارير السوق';
   $('resNote').textContent=(st.type==='bldg'&&!rent?'التقييم من غير الدخل تقريبي (ممكن يفرق لحد 15%)، اكتب الإيجار الشهري عشان يبقى أدق. ':'')+'تقدير مبدئي للعقار الاستثماري من متوسطات السوق، مش تثمين رسمي. السعر الفعلي يختلف حسب نسبة البناء وحالة العمارة والدخل الفعلي.';
   countUp($('resMid'),shown);
@@ -169,7 +169,7 @@ $('calcBtn').addEventListener('click',()=>{
   if(isInv())return calcInv();
   const area=D.areas.find(a=>norm(a.n)===norm($('areaIn').value))||findArea($('areaIn').value);
   const size=+toLatin($('sizeIn').value);
-  if(!area){err('اختر المنطقة من القائمة');$('areaIn').focus();return}
+  if(!area){const ia=findArea($('areaIn').value,D.inv);err(ia&&$('areaIn').value.trim()?ia.n+' منطقة استثمارية، اختر نوع العقار (عمارة) أو (أرض استثمارية)':'اختر المنطقة من القائمة');$('areaIn').focus();return}
   if(!size||size<100||size>5000){err('اكتب المساحة بالمتر (مثلاً 400)');$('sizeIn').focus();return}
   const block=+toLatin($('blockIn').value);
   if(!block||block<1||block>20){err('اكتب رقم القطعة');$('blockIn').focus();return}
