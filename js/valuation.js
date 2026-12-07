@@ -1,7 +1,7 @@
 (function(){
 const D=window.VAL_DATA; if(!D) return;
 const $=id=>document.getElementById(id);
-const st={type:'house',pos:null,ipos:null,plot:'plot',floor:null,bs:false,fin:'asis',desc:'',feats:new Set()};
+const st={type:'house',pos:null,ipos:null,cond:null,plot:'plot',floor:null,bs:false,fin:'asis',desc:'',feats:new Set()};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const norm=s=>(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 const toLatin=s=>(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
@@ -27,11 +27,11 @@ function bindChips(id,key,cb){
 function setChip(id,key,v){
   st[key]=v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   if(key==='type'){ $('rentFld').hidden=v!=='bldg'; const f=$('floorFld'); if(f) f.hidden=!(v==='house'||v==='villa');
-    const inv=isInv(v);D.curList=inv?D.inv:D.areas;$('posFld').hidden=inv;$('posFldInv').hidden=!inv;const bi=$('blockIn');if(bi&&bi.closest('.fl'))bi.closest('.fl').hidden=inv;const fs=$('featStep');if(fs)fs.hidden=inv;
+    const inv=isInv(v);D.curList=inv?D.inv:D.areas;$('posFld').hidden=inv;$('posFldInv').hidden=!inv;const bi=$('blockIn');if(bi&&bi.closest('.fl'))bi.closest('.fl').hidden=inv;const bf=$('bldgFld');if(bf)bf.hidden=v!=='bldg';const fs=$('featStep');if(fs)fs.hidden=inv;
     const ai=$('areaIn');if(ai.value&&!D.curList.some(a=>norm(a.n)===norm(ai.value))){ai.value='';ai.dispatchEvent(new Event('change'))}
     if(typeof syncPlot==='function')syncPlot(); }
 }
-bindChips('typeSel','type');bindChips('posSel','pos');bindChips('posSelInv','ipos');bindChips('plotSel','plot');if($('finSel'))bindChips('finSel','fin');
+bindChips('typeSel','type');bindChips('posSel','pos');bindChips('posSelInv','ipos');bindChips('condSel','cond');bindChips('plotSel','plot');if($('finSel'))bindChips('finSel','fin');
 Object.entries(D.feats).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.dataset.v=k;b.textContent=v.t;if(v.f<0)b.className='neg';
   b.addEventListener('click',()=>{st.feats.has(k)?st.feats.delete(k):st.feats.add(k);b.classList.toggle('on',st.feats.has(k))});$('featSel').appendChild(b)});
 function setFeat(k){st.feats.add(k);const b=$('featSel').querySelector('[data-v='+k+']');b&&b.classList.add('on')}
@@ -84,6 +84,7 @@ function parse(raw){
   let a=findArea(t);
   if(!a){const ia=findArea(t,D.inv);if(ia&&!findArea(t,D.areas)&&!isInv()){setChip('typeSel','type',/عماره|بنايه/.test(t)?'bldg':'inv');got.push(D.type[st.type].t)}a=findArea(t)}
   if(a){$('areaIn').value=a.n;got.push(a.n)}
+  if(st.type==='bldg'){if(/هدام/.test(t))setChip('condSel','cond','hadam');else if(/جديد/.test(t))setChip('condSel','cond','new');else if(/قديم/.test(t))setChip('condSel','cond','old');const fm=t.match(/(\d{1,2})\s*(?:دور|ادوار|أدوار)/);if(fm)$('bldgFloors').value=fm[1];if(/زاويه/.test(t)&&$('invCorner'))$('invCorner').checked=true}
   if(isInv()){if(/الخليج|ساحلي|بحر/.test(t)){setChip('posSelInv','ipos','coast')}else if(/دائري|سريع|طريق المطار|طريق الفحيحيل/.test(t)){setChip('posSelInv','ipos','hw')}else if(/رئيسي/.test(t)){setChip('posSelInv','ipos','main')}else if(/داخلي/.test(t)){setChip('posSelInv','ipos','int')}}
   syncPlot();
   st.desc=raw.trim();
@@ -140,17 +141,24 @@ function calcInv(){
   if(!size||size<100||size>10000){err('اكتب مساحة الأرض بالمتر (مثلاً 750)');$('sizeIn').focus();return}
   if(!st.ipos){err('اختر موقع العقار');$('posFldInv').scrollIntoView({behavior:'smooth',block:'center'});return}
   err('');$('areaIn').value=area.n;
-  const ppm=area[st.ipos]||area.main||area.int;const posT=D.invPos[st.ipos].t;const rent=+toLatin($('rentIn').value);
-  let mid=ppm*size,basis='';
-  if(st.type==='bldg'&&rent>0){mid=rent*12/(area.yld/100);basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً) وعائد '+area.yld+'% المعتاد في '+area.n}
-  else if(st.type==='bldg'){basis='على أساس سعر متر العقار الاستثماري في المنطقة، أضف الإيجار الشهري عشان نحسبها بالدخل'}
+  const corner=$('invCorner')&&$('invCorner').checked;
+  const ppm=(area[st.ipos]||area.main||area.int)*(corner?1+D.invCorner:1);const posT=D.invPos[st.ipos].t+(corner?' زاوية':'');const rent=+toLatin($('rentIn').value);
+  const landV=ppm*size;let mid=landV,basis='';let fl=0,cond=null;
+  if(st.type==='bldg'){
+    fl=+toLatin($('bldgFloors').value);
+    if(!st.cond){err('اختر حالة العمارة');$('bldgFld').scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(st.cond!=='hadam'&&(!fl||fl<1||fl>30)){err('اكتب عدد أدوار العمارة');$('bldgFloors').focus();return}
+    cond=D.bldgCond[st.cond];const built=size*Math.min(D.bldgRatioMax,fl*D.bldgRatioPerFloor);const costV=built*cond.v;
+    mid=landV+costV;basis='قيمة الأرض ('+fmt(landV)+') + البنيان ('+fmt(costV)+')';
+    if(rent>0){const incV=rent*12/(area.yld/100);mid=(incV*2+mid)/3;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً وعائد '+area.yld+'%) مع قيمة الأرض والبنيان'}
+  }
   const shown=Math.floor((mid-D.startBelow)/5000)*5000;
   const r=$('valRes');r.hidden=false;
-  $('resSub').textContent=D.type[st.type].t+' في '+area.n+'، مساحة الأرض '+fmt(size)+' م²، '+posT;
+  $('resSub').textContent=D.type[st.type].t+' في '+area.n+'، مساحة الأرض '+fmt(size)+' م²، '+posT+(st.type==='bldg'?'، '+(st.cond==='hadam'?'هدام':fl+' أدوار، '+cond.t):'');
   $('resPpm').textContent=(basis?basis+'. ':'')+'متوسط سعر متر الاستثماري في '+area.n+' ('+posT+') حوالي '+fmt(ppm)+' د.ك حسب تقارير السوق';
   $('resNote').textContent='تقدير مبدئي للعقار الاستثماري من متوسطات السوق، مش تثمين رسمي. السعر الفعلي يختلف حسب نسبة البناء وحالة العمارة والدخل الفعلي.';
   countUp($('resMid'),shown);
-  const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n- النوع: '+D.type[st.type].t+'\n- المنطقة: '+area.n+'\n- مساحة الأرض: '+size+' م²\n- الموقع: '+posT+(st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+'\n- التقييم المبدئي: حوالي '+fmt(shown/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
+  const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n- النوع: '+D.type[st.type].t+'\n- المنطقة: '+area.n+'\n- مساحة الأرض: '+size+' م²\n- الموقع: '+posT+(st.type==='bldg'?'\n- العمارة: '+(st.cond==='hadam'?'هدام':fl+' أدوار، '+cond.t):'')+(st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+'\n- التقييم المبدئي: حوالي '+fmt(shown/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
   $('waBtn').href='https://wa.me/96598926543?text='+encodeURIComponent(msg);
   r.scrollIntoView({behavior:'smooth',block:'start'});
   if(window.gtag)gtag('event','valuation_done',{area:area.n,type:st.type});

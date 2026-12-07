@@ -110,6 +110,17 @@
                 <button type="button" data-v="hw"><b>دائري أو طريق سريع</b><small>زي الدائري أو طريق المطار أو الفحيحيل</small></button>
                 <button type="button" data-v="coast"><b>شارع الخليج أو الساحلي</b><small>على البحر</small></button>
               </div>
+              <label class="sw"><input type="checkbox" id="invCorner"><span class="sw-t"></span><span>زاوية</span></label>
+            </div>
+            <div id="bldgFld" hidden>
+              <div class="fl"><input id="bldgFloors" type="number" inputmode="numeric" min="1" max="30" placeholder=" "><label for="bldgFloors">عدد أدوار العمارة</label></div>
+              <div class="dd" data-for="condSel" data-label="حالة العمارة"></div>
+              <div class="vc-opts" id="condSel" hidden>
+                <button type="button" data-v="new"><b>جديدة</b><small>أقل من 5 سنين</small></button>
+                <button type="button" data-v="mid"><b>متوسطة</b><small>من 5 لـ 15 سنة</small></button>
+                <button type="button" data-v="old"><b>قديمة</b><small>أكتر من 15 سنة</small></button>
+                <button type="button" data-v="hadam"><b>هدام</b><small>تتباع بسعر الأرض</small></button>
+              </div>
             </div>
             <div id="posFld">
               <div class="dd" data-for="posSel" data-label="موقعه على الشارع"></div>
@@ -231,8 +242,8 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=47"></script>
-<script src="js/valuation.js?v=32"></script>
+<script src="js/valuation-data.js?v=48"></script>
+<script src="js/valuation.js?v=33"></script>
 <script src="js/valuation-dd.js?v=3"></script>
 </body>
 </html>
