@@ -84,7 +84,7 @@ function parse(raw){
   let a=findArea(t);
   if(!a){const ia=findArea(t,D.inv);if(ia&&!findArea(t,D.areas)&&!isInv()){setChip('typeSel','type',/عماره|بنايه/.test(t)?'bldg':'inv');got.push(D.type[st.type].t)}a=findArea(t)}
   if(a){$('areaIn').value=a.n;got.push(a.n)}
-  if(st.type==='bldg'){if(/هدام/.test(t))setChip('condSel','cond','hadam');else if(/جديد/.test(t))setChip('condSel','cond','new');else if(/قديم/.test(t))setChip('condSel','cond','old');const fm=t.match(/(\d{1,2})\s*(?:دور|ادوار|أدوار)/);if(fm)$('bldgFloors').value=fm[1];if(/زاويه/.test(t)&&$('invCorner'))$('invCorner').checked=true}
+  if(st.type==='bldg'){if(/هدام/.test(t))setChip('condSel','cond','hadam');else if(/جديد/.test(t))setChip('condSel','cond','new');else if(/قديم/.test(t))setChip('condSel','cond','old');const fm=t.match(/(\d{1,2})\s*(?:دور|ادوار|أدوار)/);if(fm)$('bldgFloors').value=fm[1];if(/سرداب/.test(t))$('bldgBs').checked=true;if(/محل/.test(t))$('bldgShop').checked=true;if(/زاويه/.test(t)&&$('invCorner'))$('invCorner').checked=true}
   if(isInv()){if(/الخليج|ساحلي|بحر/.test(t)){setChip('posSelInv','ipos','coast')}else if(/دائري|سريع|طريق المطار|طريق الفحيحيل/.test(t)){setChip('posSelInv','ipos','hw')}else if(/رئيسي/.test(t)){setChip('posSelInv','ipos','main')}else if(/داخلي/.test(t)){setChip('posSelInv','ipos','int')}}
   syncPlot();
   st.desc=raw.trim();
@@ -148,17 +148,19 @@ function calcInv(){
     fl=+toLatin($('bldgFloors').value);
     if(!st.cond){err('اختر حالة العمارة');$('bldgFld').scrollIntoView({behavior:'smooth',block:'center'});return}
     if(st.cond!=='hadam'&&(!fl||fl<1||fl>30)){err('اكتب عدد أدوار العمارة');$('bldgFloors').focus();return}
-    cond=D.bldgCond[st.cond];const built=size*Math.min(D.bldgRatioMax,fl*D.bldgRatioPerFloor);const costV=built*cond.v;
-    mid=landV+costV;basis='قيمة الأرض ('+fmt(landV)+') + البنيان ('+fmt(costV)+')';
+    cond=D.bldgCond[st.cond];const bIn=+toLatin(($('bldgBuilt')||{}).value||'');
+    const built=bIn>=100?Math.min(bIn,size*D.bldgMaxBuilt):size*Math.min(D.bldgRatioMax,fl*D.bldgRatioPerFloor);
+    let costV=built*cond.v;if($('bldgBs')&&$('bldgBs').checked)costV+=size*0.8*cond.v*D.bldgBsmt;
+    mid=(landV+costV)*(($('bldgShop')&&$('bldgShop').checked&&st.cond!=='hadam')?1+D.bldgShop:1);basis='قيمة الأرض ('+fmt(landV)+') + البنيان ('+fmt(costV)+')';
     if(rent>0){const incV=rent*12/(area.yld/100);mid=(incV*2+mid)/3;basis='على أساس دخل الإيجار ('+fmt(rent)+' د.ك شهرياً وعائد '+area.yld+'%) مع قيمة الأرض والبنيان'}
   }
   const shown=Math.floor((mid-D.startBelow)/5000)*5000;
   const r=$('valRes');r.hidden=false;
   $('resSub').textContent=D.type[st.type].t+' في '+area.n+'، مساحة الأرض '+fmt(size)+' م²، '+posT+(st.type==='bldg'?'، '+(st.cond==='hadam'?'هدام':fl+' أدوار، '+cond.t):'');
   $('resPpm').textContent=(basis?basis+'. ':'')+'متوسط سعر متر الاستثماري في '+area.n+' ('+posT+') حوالي '+fmt(ppm)+' د.ك حسب تقارير السوق';
-  $('resNote').textContent='تقدير مبدئي للعقار الاستثماري من متوسطات السوق، مش تثمين رسمي. السعر الفعلي يختلف حسب نسبة البناء وحالة العمارة والدخل الفعلي.';
+  $('resNote').textContent=(st.type==='bldg'&&!rent?'التقييم من غير الدخل تقريبي (ممكن يفرق لحد 15%)، اكتب الإيجار الشهري عشان يبقى أدق. ':'')+'تقدير مبدئي للعقار الاستثماري من متوسطات السوق، مش تثمين رسمي. السعر الفعلي يختلف حسب نسبة البناء وحالة العمارة والدخل الفعلي.';
   countUp($('resMid'),shown);
-  const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n- النوع: '+D.type[st.type].t+'\n- المنطقة: '+area.n+'\n- مساحة الأرض: '+size+' م²\n- الموقع: '+posT+(st.type==='bldg'?'\n- العمارة: '+(st.cond==='hadam'?'هدام':fl+' أدوار، '+cond.t):'')+(st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+'\n- التقييم المبدئي: حوالي '+fmt(shown/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
+  const msg='السلام عليكم، سويت تقييم لعقاري من موقعكم وأبي تقييم دقيق:\n- النوع: '+D.type[st.type].t+'\n- المنطقة: '+area.n+'\n- مساحة الأرض: '+size+' م²\n- الموقع: '+posT+(st.type==='bldg'?'\n- العمارة: '+(st.cond==='hadam'?'هدام':fl+' أدوار، '+cond.t+($('bldgBs').checked?'، سرداب':'')+($('bldgShop').checked?'، محل':'')+(+toLatin($('bldgBuilt').value)>=100?'، مساحة البناء '+toLatin($('bldgBuilt').value)+' م²':'')):'')+(st.type==='bldg'&&rent?'\n- الإيجار الشهري: '+fmt(rent)+' د.ك':'')+'\n- التقييم المبدئي: حوالي '+fmt(shown/1000)+' ألف د.ك'+(st.desc?'\n- الوصف: '+st.desc:'');
   $('waBtn').href='https://wa.me/96598926543?text='+encodeURIComponent(msg);
   r.scrollIntoView({behavior:'smooth',block:'start'});
   if(window.gtag)gtag('event','valuation_done',{area:area.n,type:st.type});

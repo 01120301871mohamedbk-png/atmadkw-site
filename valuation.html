@@ -113,7 +113,13 @@
               <label class="sw"><input type="checkbox" id="invCorner"><span class="sw-t"></span><span>زاوية</span></label>
             </div>
             <div id="bldgFld" hidden>
-              <div class="fl"><input id="bldgFloors" type="number" inputmode="numeric" min="1" max="30" placeholder=" "><label for="bldgFloors">عدد أدوار العمارة</label></div>
+              <div class="fl-row">
+                <div class="fl"><input id="bldgFloors" type="number" inputmode="numeric" min="1" max="30" placeholder=" "><label for="bldgFloors">عدد الأدوار</label></div>
+                <div class="fl"><input id="bldgBuilt" type="number" inputmode="numeric" min="100" max="40000" placeholder=" "><label for="bldgBuilt">مساحة البناء م² (اختياري)</label></div>
+              </div>
+              <p class="vc-hint">مساحة البناء الإجمالية مكتوبة في شهادة الأوصاف، ولو كتبتها التقييم يكون أدق.</p>
+              <label class="sw"><input type="checkbox" id="bldgBs"><span class="sw-t"></span><span>فيها سرداب</span></label>
+              <label class="sw"><input type="checkbox" id="bldgShop"><span class="sw-t"></span><span>فيها محل</span></label>
               <div class="dd" data-for="condSel" data-label="حالة العمارة"></div>
               <div class="vc-opts" id="condSel" hidden>
                 <button type="button" data-v="new"><b>جديدة</b><small>أقل من 5 سنين</small></button>
@@ -242,8 +248,8 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=49"></script>
-<script src="js/valuation.js?v=33"></script>
+<script src="js/valuation-data.js?v=50"></script>
+<script src="js/valuation.js?v=35"></script>
 <script src="js/valuation-dd.js?v=3"></script>
 </body>
 </html>
