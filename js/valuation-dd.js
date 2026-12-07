@@ -34,7 +34,7 @@ const box=$('areaBox'),inp=$('areaIn'),list=$('areaDD');
 if(box&&inp&&list){
   let act=-1;
   function render(){const q=norm(inp.value).replace(/^ال/,'');
-    const items=D.areas.filter(a=>!q||[a.n,...(a.a||[])].some(k=>norm(k).includes(q)));
+    const items=(D.curList||D.areas).filter(a=>!q||[a.n,...(a.a||[])].some(k=>norm(k).includes(q)));
     list.innerHTML=items.length?'':'<div class="dd-none">ما لقينا المنطقة، جرّب اسم ثاني</div>';
     items.forEach(a=>{const r=document.createElement('button');r.type='button';r.className='dd-o';r.setAttribute('role','option');r.innerHTML='<b>'+a.n+'</b><small>'+a.g+'</small>';
       r.addEventListener('mousedown',e=>e.preventDefault());

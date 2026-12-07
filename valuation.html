@@ -87,8 +87,9 @@
               <button type="button" data-v="house" class="on">بيت</button>
               <button type="button" data-v="villa">فيلا حديثة</button>
               <button type="button" data-v="old">بيت قديم (هدام)</button>
-              <button type="button" data-v="land">أرض</button>
-              <button type="button" data-v="bldg">عمارة</button>
+              <button type="button" data-v="land"><b>أرض سكن خاص</b><small>قسيمة</small></button>
+              <button type="button" data-v="inv"><b>أرض استثمارية</b><small>للعماير</small></button>
+              <button type="button" data-v="bldg"><b>عمارة</b><small>استثماري</small></button>
             </div>
             <div class="fl fl-area" id="areaBox"><input id="areaIn" placeholder=" " autocomplete="off" role="combobox" aria-expanded="false" aria-controls="areaDD"><label for="areaIn">المنطقة</label><svg class="dd-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><div class="dd-list" id="areaDD" role="listbox" hidden></div></div>
             <datalist id="areaList"></datalist>
@@ -100,6 +101,15 @@
             <div class="vc-sub" id="plotFld" hidden>
               <span>المنطقة فيها بيوت حكومية وقسائم:</span>
               <div class="vc-opts vc-opts-sm" id="plotSel"><button type="button" data-v="plot" class="on">قسيمة</button><button type="button" data-v="gov">بيت حكومي</button></div>
+            </div>
+            <div id="posFldInv" hidden>
+              <div class="dd" data-for="posSelInv" data-label="موقع العقار"></div>
+              <div class="vc-opts" id="posSelInv" hidden>
+                <button type="button" data-v="int"><b>شارع داخلي</b></button>
+                <button type="button" data-v="main"><b>شارع رئيسي</b></button>
+                <button type="button" data-v="hw"><b>دائري أو طريق سريع</b><small>زي الدائري أو طريق المطار أو الفحيحيل</small></button>
+                <button type="button" data-v="coast"><b>شارع الخليج أو الساحلي</b><small>على البحر</small></button>
+              </div>
             </div>
             <div id="posFld">
               <div class="dd" data-for="posSel" data-label="موقعه على الشارع"></div>
@@ -147,7 +157,7 @@
         </div>
       </div>
 
-      <div class="vc-step">
+      <div class="vc-step" id="featStep">
         <div class="vc-step-n">٣</div>
         <div class="vc-step-c">
           <h2>مميزات الموقع <small>اختياري</small></h2>
@@ -221,8 +231,8 @@
 </div>
 <div class="share-toast" id="shareToast"></div>
 <script src="js/site.js"></script>
-<script src="js/valuation-data.js?v=46"></script>
-<script src="js/valuation.js?v=31"></script>
-<script src="js/valuation-dd.js?v=2"></script>
+<script src="js/valuation-data.js?v=47"></script>
+<script src="js/valuation.js?v=32"></script>
+<script src="js/valuation-dd.js?v=3"></script>
 </body>
 </html>
