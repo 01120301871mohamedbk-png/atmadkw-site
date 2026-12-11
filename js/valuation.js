@@ -65,7 +65,7 @@ function parse(raw){
   if(/سكه\s*(خلفي|ورا|وراء)/.test(t)){setFeat('backa');got.push('سكة خلفية')}
   if(/مسجد/.test(t)){setFeat('mosque')}
   if($('finSel')){if(/هدام/.test(t)&&st.type!=='old')setChip('finSel','fin','hadam');else if(/سوبر\s*ديلوكس|ديلوكس|تشطيب\s*(ممتاز|فاخر|راقي)/.test(t))setChip('finSel','fin','lux');else if(/جيد\s*جدا|زين\s*وايد/.test(t))setChip('finSel','fin','vgood');else if(/مجدد|مرمم|تشطيب\s*(جيد|زين|حلو)/.test(t))setChip('finSel','fin','good');else if(/على\s*وضعه|ع\s*وضعه/.test(t))setChip('finSel','fin','asis')}
-  if(/راس|3 جهات|ثلاث جهات/.test(t)){setChip('posSel','pos','ras');got.push('راس 3 جهات')}
+  if(/راس|3 جهات|ثلاث جهات|3 شوارع|ثلاث شوارع/.test(t)){setChip('posSel','pos','ras');got.push('راس 3 شوارع')}
   else if(/سكه/.test(t)&&!/سكه\s*(جانبي|خلفي|ورا|وراء)/.test(t)){setChip('posSel','pos','sikka');got.push('شارع وسكة')}
   else if(/بطن\s*و\s*ظهر/.test(t)){setChip('posSel','pos','two');got.push('بطن وظهر')}
   else if(/زاويه|زاوية|ركن/.test(t)){setChip('posSel','pos','corner');got.push('زاوية')}
