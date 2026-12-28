@@ -97,7 +97,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   window.addEventListener('appinstalled',function(){var p=document.getElementById('appPill');if(p)p.remove();if(window.gtag)gtag('event','app_installed')});
 })();
 
-// إشعارات العروض الجديدة (OneSignal): أندرويد/كمبيوتر يطلب الإذن تلقائي، آيفون بس من التطبيق المثبت وبضغطة
+// إشعارات العروض الجديدة (OneSignal): الإذن بضغطة بس على كل الأجهزة (شريط بعد ما الزائر يتفرج، وزرار في صفحة للبيع). آيفون من التطبيق المثبت بس
 (function(){
   if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
   var KEY='atmadPushHide',ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),
@@ -110,14 +110,22 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     await OneSignal.init({appId:'79e470ec-84b9-42a4-995c-3ca7553c1c5c',safari_web_id:'web.onesignal.auto.1560ab56-4a76-4fcb-b8cd-3f5423fe1d6c',
       serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},notifyButton:{enable:false},welcomeNotification:{disable:false,title:'الاعتماد العقارية',message:'تمام! هيوصلك إشعار بكل عرض جديد'}});
     if(!OneSignal.Notifications.isPushSupported()||OneSignal.Notifications.permission||Notification.permission!=='default')return;
-    if(!ios){setTimeout(function(){OneSignal.Notifications.requestPermission()},2500);return}
+    var p,btn;
+    function ask(){if(p)p.remove();OneSignal.Notifications.requestPermission().then(function(){if(Notification.permission!=='default'&&btn)btn.remove()})}
+    var sale=document.querySelector('.phero.t-sale .wrap');
+    if(sale){btn=document.createElement('button');btn.type='button';btn.id='pushBtn';btn.textContent='بلّغني بكل عرض جديد';
+      btn.style.cssText='margin-top:16px;border:0;background:#CB9C58;color:#fff;border-radius:999px;padding:12px 24px;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer';
+      btn.onclick=ask;sale.appendChild(btn)}
     if(hidden())return;
-    var p=document.createElement('div');p.id='pushPill';p.setAttribute('role','dialog');p.setAttribute('aria-label','إشعارات العروض');
+    p=document.createElement('div');p.id='pushPill';p.setAttribute('role','dialog');p.setAttribute('aria-label','إشعارات العروض');
     p.innerHTML='<img src="img/app/icon-192.png" alt=""><span><b>إشعار بكل عرض جديد</b><small>أول ما ننزل بيت أو أرض يوصلك على طول</small></span><button type="button" class="ap-go">تفعيل</button><button type="button" class="ap-x" aria-label="إغلاق">×</button>';
     p.style.cssText='position:fixed;z-index:9999;left:12px;right:12px;bottom:84px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #DCE3EC;border-radius:16px;padding:10px 12px;box-shadow:0 18px 40px -16px rgba(14,36,88,.45);font-family:inherit;direction:rtl;max-width:460px;margin:0 auto';
     var st=document.createElement('style');st.textContent='#pushPill img{width:42px;height:42px;border-radius:50%}#pushPill span{flex:1;line-height:1.35}#pushPill b{display:block;font-size:15px;color:#0E2458}#pushPill small{font-size:12.5px;color:#556885}#pushPill .ap-go{border:0;background:#CB9C58;color:#fff;border-radius:999px;padding:9px 18px;font:600 14px inherit;cursor:pointer}#pushPill .ap-x{border:0;background:none;font-size:22px;color:#556885;cursor:pointer;padding:0 4px}';
-    document.head.appendChild(st);setTimeout(function(){document.body.appendChild(p)},2500);
-    p.querySelector('.ap-go').onclick=function(){p.remove();OneSignal.Notifications.requestPermission()};
+    document.head.appendChild(st);
+    var shown=false;function show(){if(shown||Notification.permission!=='default')return;shown=true;removeEventListener('scroll',onS);document.body.appendChild(p)}
+    function onS(){if(window.scrollY>500)show()}
+    addEventListener('scroll',onS,{passive:true});setTimeout(show,15000);
+    p.querySelector('.ap-go').onclick=ask;
     p.querySelector('.ap-x').onclick=function(){p.remove();try{localStorage.setItem(KEY,'1')}catch(e){}};
   });
 })();
